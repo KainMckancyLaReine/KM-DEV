@@ -40,9 +40,13 @@
     "addressLocality": "Amsterdam",
     "addressCountry": "NL"
   },
-  "email": "hello@km.dev",
-  "telephone": "+31612345678",
-  "sameAs": []
+  "email": "kkain25@gmail.com",
+  "sameAs": ["https://www.linkedin.com/in/kain-mckancy/"],
+  "identifier": {
+    "@type": "PropertyValue",
+    "name": "KVK",
+    "value": "42141766"
+  }
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -283,6 +287,12 @@
     .footer-social a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .3s ease;}
     .footer-social a:hover{background:var(--accent);color:var(--ink);}
     .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:13px;color:rgba(255,255,255,.4);flex-wrap:wrap;gap:10px;}
+    .footer-kvk{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.03);font-size:12px;line-height:1;color:rgba(255,255,255,.45);transition:border-color .3s ease,color .3s ease,background .3s ease;}
+    .footer-kvk:hover{border-color:rgba(255,255,255,.24);color:rgba(255,255,255,.7);background:rgba(255,255,255,.06);}
+    .footer-kvk svg{opacity:.65;flex-shrink:0;}
+    .footer-kvk .kvk-label{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10px;}
+    .footer-kvk .kvk-num{font-family:'Space Mono','Space Grotesk',monospace;letter-spacing:.05em;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums;}
+    @media(max-width:720px){.footer-bottom{justify-content:center;text-align:center;}}
 
     /* ---------- Pricing Modal ---------- */
     .pricing-modal{position:fixed;inset:0;background:rgba(13,13,13,.7);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:10000;opacity:0;visibility:hidden;transition:all .3s ease;padding:24px;}
@@ -479,12 +489,12 @@
                 <div class="mono" style="font-size:13px;color:rgba(255,255,255,.4);">Based in Amsterdam, NL</div>
                 <div class="menu-socials">
                     <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg></a>
-                    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4.5a2.5 2.5 0 0 1 5 0V17"/></svg></a>
+                    <a href="https://www.linkedin.com/in/kain-mckancy/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4.5a2.5 2.5 0 0 1 5 0V17"/></svg></a>
                     <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
                 </div>
             </div>
             <div class="menu-cta">
-                <a href="mailto:hello@km.dev">hello@km.dev</a><br><br>
+                <a href="mailto:kkain25@gmail.com">kkain25@gmail.com</a><br><br>
                 <a href="#" class="btn-primary" id="menuScheduleCall" style="background:var(--accent);color:var(--ink);border-color:var(--accent);">Plan a call <span class="chev" style="background:var(--ink);color:var(--accent);">→</span></a>
             </div>
         </div>
@@ -493,7 +503,7 @@
 
 <!-- Floating quick actions -->
 <div class="quick-actions">
-    <a href="mailto:hello@km.dev" class="quick-btn" aria-label="Email us"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    <a href="mailto:kkain25@gmail.com" class="quick-btn" aria-label="Email us"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
     <button class="quick-btn" id="quickCalendar" aria-label="Schedule a call"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></button>
 </div>
 
@@ -731,7 +741,7 @@
                 <p class="footer-tag">The brand system — strategy, identity and website as one — for founders ready to scale.</p>
                 <div class="footer-social">
                     <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg></a>
-                    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4.5a2.5 2.5 0 0 1 5 0V17"/></svg></a>
+                    <a href="https://www.linkedin.com/in/kain-mckancy/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4.5a2.5 2.5 0 0 1 5 0V17"/></svg></a>
                     <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
                 </div>
             </div>
@@ -756,14 +766,15 @@
             <div class="footer-col">
                 <h4>Get in touch</h4>
                 <ul>
-                    <li><a href="mailto:hello@km.dev">hello@km.dev</a></li>
-                    <li><a href="tel:+31612345678">+31 6 1234 5678</a></li>
+                    <li><a href="mailto:kkain25@gmail.com">kkain25@gmail.com</a></li>
+                    <li><a href="https://www.linkedin.com/in/kain-mckancy/" target="_blank" rel="noopener">LinkedIn</a></li>
                     <li><a href="#">Amsterdam, Netherlands</a></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
             <span>© 2026 KM.dev. All rights reserved.</span>
+            <span class="footer-kvk" title="KVK-nummer 42141766"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13.5h6M9 17h4"/></svg><span class="kvk-label">KVK</span><span class="kvk-num">42141766</span></span>
             <span>Terms of service · Privacy policy</span>
         </div>
     </div>
