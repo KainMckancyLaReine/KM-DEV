@@ -194,6 +194,20 @@
     .project-thumb img{position:absolute;top:34px;left:0;width:100%;height:calc(100% - 34px);object-fit:cover;object-position:top;opacity:.92;transition:transform .6s ease,opacity .4s ease;}
     .project-card:hover .project-thumb img{transform:scale(1.06);opacity:1;}
     .project-badge{position:absolute;top:46px;left:14px;background:rgba(13,13,13,.75);backdrop-filter:blur(6px);color:#fff;padding:6px 13px;border-radius:20px;font-size:11px;font-weight:600;z-index:2;}
+
+    /* --- Concept idea ribbon --- */
+    .concept-ribbon{position:absolute;top:20px;right:-54px;width:186px;z-index:6;transform:rotate(42deg);pointer-events:none;}
+    .concept-ribbon span{display:block;text-align:center;padding:7px 0;background:var(--accent);color:var(--accent-ink);font-family:'Space Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;position:relative;overflow:hidden;box-shadow:0 8px 22px -8px rgba(13,13,13,.65);animation:conceptBreathe 3.6s ease-in-out infinite;}
+    .concept-ribbon span::after{content:'';position:absolute;top:0;left:-70%;width:55%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,255,255,0));animation:conceptShine 3.6s ease-in-out infinite;}
+    .project-card.is-concept .project-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(215deg,rgba(198,255,74,.22),rgba(198,255,74,0) 46%);z-index:1;pointer-events:none;opacity:.55;transition:opacity .45s ease;}
+    .project-card.is-concept:hover .project-thumb::after{opacity:1;}
+    .project-card.is-concept:hover .concept-ribbon span{transform:translateY(-1px);}
+    .concept-tag{background:var(--accent)!important;border-color:transparent!important;color:var(--accent-ink)!important;font-weight:700;}
+    @keyframes conceptShine{0%{left:-70%;}60%,100%{left:140%;}}
+    @keyframes conceptBreathe{0%,100%{filter:brightness(1);}50%{filter:brightness(1.12);}}
+    @media (prefers-reduced-motion:reduce){
+        .concept-ribbon span,.concept-ribbon span::after{animation:none;}
+    }
     .browser-bar{position:absolute;top:0;left:0;right:0;height:34px;background:rgba(13,13,13,.92);display:flex;align-items:center;gap:6px;padding:0 12px;z-index:3;}
     .browser-bar .b-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
     .browser-bar .b-dot.red{background:#ff5f57;}
@@ -769,8 +783,9 @@
                     <div class="project-tags"><span class="project-tag" data-en="Outdoor" data-nl="Outdoor">Outdoor</span><span class="project-tag" data-en="Retreats" data-nl="Retreats">Retreats</span><span class="project-tag" data-en="Booking" data-nl="Boekingen">Booking</span></div>
                 </div>
             </a>
-            <a href="https://kainmckancylareine.github.io/NEXA/index.html" target="_blank" rel="noopener" class="project-card" data-category="saas">
+            <a href="https://kainmckancylareine.github.io/NEXA/index.html" target="_blank" rel="noopener" class="project-card is-concept" data-category="saas">
                 <div class="project-thumb">
+                    <div class="concept-ribbon"><span data-en="Concept idea" data-nl="Concept-idee">Concept idea</span></div>
                     <div class="browser-bar"><span class="b-dot red"></span><span class="b-dot yellow"></span><span class="b-dot green"></span><span class="browser-url">nexa-ai.app</span></div>
                     <div class="project-badge" data-en="AI SaaS platform" data-nl="AI SaaS-platform">AI SaaS platform</div>
                     <img src="foto's/nexafoto.png" alt="NEXA AI workforce operating system dashboard" loading="lazy" style="object-position:left;">
@@ -778,7 +793,7 @@
                 <div class="project-body">
                     <div class="project-body-top"><span class="project-name">NEXA</span><span class="project-view"><span data-en="Visit site" data-nl="Bekijk site">Visit site</span> <span>↗</span></span></div>
                     <p class="project-desc" data-en="AI workforce operating system — a dashboard to manage and monitor AI employees, with live ROI tracking." data-nl="AI workforce operating system — dashboard om AI-medewerkers aan te sturen en te monitoren, met live ROI-tracking.">AI workforce operating system — dashboard om AI-medewerkers aan te sturen en te monitoren, met live ROI-tracking.</p>
-                    <div class="project-tags"><span class="project-tag" data-en="SaaS" data-nl="SaaS">SaaS</span><span class="project-tag" data-en="AI" data-nl="AI">AI</span><span class="project-tag" data-en="Dashboard" data-nl="Dashboard">Dashboard</span></div>
+                    <div class="project-tags"><span class="project-tag concept-tag" data-en="Concept" data-nl="Concept">Concept</span><span class="project-tag" data-en="SaaS" data-nl="SaaS">SaaS</span><span class="project-tag" data-en="AI" data-nl="AI">AI</span><span class="project-tag" data-en="Dashboard" data-nl="Dashboard">Dashboard</span></div>
                 </div>
             </a>
             <a href="https://kainmckancylareine.github.io/Mckancy.mc/" target="_blank" rel="noopener" class="project-card" data-category="personal">
@@ -793,8 +808,9 @@
                     <div class="project-tags"><span class="project-tag" data-en="Portfolio" data-nl="Portfolio">Portfolio</span><span class="project-tag" data-en="Personal brand" data-nl="Persoonlijk merk">Personal brand</span></div>
                 </div>
             </a>
-            <a href="https://kainmckancylareine.github.io/tjez-photo/index.html" target="_blank" rel="noopener" class="project-card" data-category="creative">
+            <a href="https://kainmckancylareine.github.io/tjez-photo/index.html" target="_blank" rel="noopener" class="project-card is-concept" data-category="creative">
                 <div class="project-thumb" data-fallback-letter="T">
+                    <div class="concept-ribbon"><span data-en="Concept idea" data-nl="Concept-idee">Concept idea</span></div>
                     <div class="browser-bar"><span class="b-dot red"></span><span class="b-dot yellow"></span><span class="b-dot green"></span><span class="browser-url">tjez-photography</span></div>
                     <div class="project-badge" data-en="Photography studio" data-nl="Fotografiestudio">Photography studio</div>
                     <img src="https://image.thum.io/get/width/1200/crop/900/wait/3/https://kainmckancylareine.github.io/tjez-photo/index.html" alt="TJEZ Photography landing page" loading="lazy" onerror="this.remove();this.parentElement.classList.add('thumb-broken');">
@@ -802,11 +818,12 @@
                 <div class="project-body">
                     <div class="project-body-top"><span class="project-name">TJEZ Photography</span><span class="project-view"><span data-en="Visit site" data-nl="Bekijk site">Visit site</span> <span>↗</span></span></div>
                     <p class="project-desc" data-en="Photography studio landing page with a portfolio showcase and booking options for shoots." data-nl="Fotografiestudio landingspagina met portfolio-showcase en boekingsopties voor shoots.">Fotografiestudio landingspagina met portfolio-showcase en boekingsopties voor shoots.</p>
-                    <div class="project-tags"><span class="project-tag" data-en="Photography" data-nl="Fotografie">Photography</span><span class="project-tag" data-en="Studio" data-nl="Studio">Studio</span><span class="project-tag" data-en="Booking" data-nl="Boekingen">Booking</span></div>
+                    <div class="project-tags"><span class="project-tag concept-tag" data-en="Concept" data-nl="Concept">Concept</span><span class="project-tag" data-en="Photography" data-nl="Fotografie">Photography</span><span class="project-tag" data-en="Studio" data-nl="Studio">Studio</span><span class="project-tag" data-en="Booking" data-nl="Boekingen">Booking</span></div>
                 </div>
             </a>
-            <a href="https://kainmckancylareine.github.io/huize-feniks-concept/" target="_blank" rel="noopener" class="project-card" data-category="creative">
+            <a href="https://kainmckancylareine.github.io/huize-feniks-concept/" target="_blank" rel="noopener" class="project-card is-concept" data-category="creative">
                 <div class="project-thumb">
+                    <div class="concept-ribbon"><span data-en="Concept idea" data-nl="Concept-idee">Concept idea</span></div>
                     <div class="browser-bar"><span class="b-dot red"></span><span class="b-dot yellow"></span><span class="b-dot green"></span><span class="browser-url">huize-feniks.nl</span></div>
                     <div class="project-badge" data-en="Music academy &amp; studio brand" data-nl="Muziekacademie- en studiomerk">Music academy &amp; studio brand</div>
                     <img src="foto's/huizefeniks.png" alt="Huize Feniks music academy landing page" loading="lazy">
@@ -814,11 +831,12 @@
                 <div class="project-body">
                     <div class="project-body-top"><span class="project-name">Huize Feniks</span><span class="project-view"><span data-en="Visit site" data-nl="Bekijk site">Visit site</span> <span>↗</span></span></div>
                     <p class="project-desc" data-en="Music academy and studio brand with lesson offerings, studio rental and a sign-up form." data-nl="Muziekacademie en studiomerk met lesaanbod, studioverhuur en een inschrijfformulier.">Muziekacademie en studiomerk met lesaanbod, studioverhuur en een inschrijfformulier.</p>
-                    <div class="project-tags"><span class="project-tag" data-en="Music" data-nl="Muziek">Music</span><span class="project-tag" data-en="Education" data-nl="Educatie">Education</span><span class="project-tag" data-en="Studio" data-nl="Studio">Studio</span></div>
+                    <div class="project-tags"><span class="project-tag concept-tag" data-en="Concept" data-nl="Concept">Concept</span><span class="project-tag" data-en="Music" data-nl="Muziek">Music</span><span class="project-tag" data-en="Education" data-nl="Educatie">Education</span><span class="project-tag" data-en="Studio" data-nl="Studio">Studio</span></div>
                 </div>
             </a>
-            <a href="https://kainmckancylareine.github.io/AURORA-DESIGN/" target="_blank" rel="noopener" class="project-card" data-category="lifestyle">
+            <a href="https://kainmckancylareine.github.io/AURORA-DESIGN/" target="_blank" rel="noopener" class="project-card is-concept" data-category="lifestyle">
                 <div class="project-thumb">
+                    <div class="concept-ribbon"><span data-en="Concept idea" data-nl="Concept-idee">Concept idea</span></div>
                     <div class="browser-bar"><span class="b-dot red"></span><span class="b-dot yellow"></span><span class="b-dot green"></span><span class="browser-url">aurora-design.com</span></div>
                     <div class="project-badge" data-en="Fashion &amp; retail brand" data-nl="Mode- en retailmerk">Fashion &amp; retail brand</div>
                     <img src="foto's/aurora.png" alt="Aurora Design premium fashion brand landing page" loading="lazy">
@@ -826,7 +844,7 @@
                 <div class="project-body">
                     <div class="project-body-top"><span class="project-name">Aurora Design</span><span class="project-view"><span data-en="Visit site" data-nl="Bekijk site">Visit site</span> <span>↗</span></span></div>
                     <p class="project-desc" data-en="Premium fashion house from Amsterdam with seasonal collections, a shop and a sustainability story." data-nl="Premium modehuis uit Amsterdam met seizoenscollecties, shop en een duurzaamheidsverhaal.">Premium modehuis uit Amsterdam met seizoenscollecties, shop en een duurzaamheidsverhaal.</p>
-                    <div class="project-tags"><span class="project-tag" data-en="Fashion" data-nl="Mode">Fashion</span><span class="project-tag" data-en="E-commerce" data-nl="E-commerce">E-commerce</span><span class="project-tag" data-en="Retail" data-nl="Retail">Retail</span></div>
+                    <div class="project-tags"><span class="project-tag concept-tag" data-en="Concept" data-nl="Concept">Concept</span><span class="project-tag" data-en="Fashion" data-nl="Mode">Fashion</span><span class="project-tag" data-en="E-commerce" data-nl="E-commerce">E-commerce</span><span class="project-tag" data-en="Retail" data-nl="Retail">Retail</span></div>
                 </div>
             </a>
             <a href="https://kainmckancylareine.github.io/Fit_BY_ZAALMAN/" target="_blank" rel="noopener" class="project-card" data-category="health">
