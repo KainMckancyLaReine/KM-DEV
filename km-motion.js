@@ -339,6 +339,51 @@
                 a.classList.contains('active') ? GLYPHS['●'] : GLYPHS['↗']));
         });
 
+        /* --- the magnetic highlight: one lime block that glides between rows.
+               It parks on the current page's row and follows the pointer. --- */
+        var linksWrap = $('.menu-links', overlay);
+        if (linksWrap && !$('.km-menu-hl', linksWrap)) {
+            var rows = $$('a', linksWrap);
+            var hl = el('span', 'km-menu-hl');
+            hl.setAttribute('aria-hidden', 'true');
+            linksWrap.insertBefore(hl, linksWrap.firstChild);
+
+            var moveTo = function (row, instant) {
+                if (!row || !row.offsetHeight) return;
+                if (instant) hl.style.transition = 'none';
+                hl.style.height = row.offsetHeight + 'px';
+                hl.style.transform = 'translateY(' + row.offsetTop + 'px)';
+                if (instant) { void hl.offsetWidth; hl.style.transition = ''; }
+            };
+            var park = function (instant) {
+                moveTo($('a.active', linksWrap) || rows[0], instant);
+                linksWrap.classList.add('is-live');
+            };
+
+            rows.forEach(function (a) {
+                a.addEventListener('mouseenter', function () {
+                    moveTo(a, false);
+                    linksWrap.classList.add('is-live');
+                });
+            });
+            linksWrap.addEventListener('mouseleave', function () { park(false); });
+
+            /* hold the highlight back until the rows have finished their
+               entrance, otherwise it sits under type that is still moving */
+            var ham = document.getElementById('hamburgerBtn');
+            if (ham) {
+                ham.addEventListener('click', function () {
+                    linksWrap.classList.remove('is-live');
+                    if (overlay.classList.contains('open')) {
+                        setTimeout(function () { park(true); }, 820);
+                    }
+                });
+            }
+            window.addEventListener('resize', function () { park(true); });
+            park(true);
+            linksWrap.classList.remove('is-live');
+        }
+
         /* small labels above the blocks in the side column */
         var side = $('.menu-side', overlay);
         if (side) {
