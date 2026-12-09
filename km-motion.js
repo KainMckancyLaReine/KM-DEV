@@ -503,11 +503,11 @@
     /* --- attach widgets to the capability grid --- */
     var CAP_ORDER = ['strategy', 'identity', 'build', 'copy', 'assets'];
     var CAP_NOTES = {
-        strategy: { en: 'Where you sit, who you beat, what you charge.', nl: 'Waar je staat, wie je verslaat, wat je vraagt.' },
-        identity: { en: 'One mark, one palette, one voice — everywhere.', nl: 'Één merk, één palet, één toon — overal.' },
-        build: { en: 'A site that loads fast and converts faster.', nl: 'Een site die snel laadt en sneller converteert.' },
-        copy: { en: 'Words that carry the price you want to charge.', nl: 'Woorden die de prijs dragen die je wilt vragen.' },
-        assets: { en: 'Every file your team needs, ready to use.', nl: 'Elk bestand dat je team nodig heeft, klaar voor gebruik.' }
+        strategy: { en: 'Architecture aligned with your business processes.', nl: 'Architectuur afgestemd op jouw bedrijfsprocessen.' },
+        identity: { en: 'Connect AI models and assistants to your workflows.', nl: 'Koppel AI-modellen en assistenten aan je workflows.' },
+        build: { en: 'Build responsive applications and business dashboards.', nl: 'Bouw responsive applicaties en bedrijfsdashboards.' },
+        copy: { en: 'Automate repetitive tasks and recurring workflows.', nl: 'Automatiseer herhaaltaken en terugkerende workflows.' },
+        assets: { en: 'Connect tools, data and APIs into one system.', nl: 'Verbind tools, data en API’s in één systeem.' }
     };
 
     function initCapabilities() {
@@ -538,7 +538,7 @@
                 item.appendChild(n);
             }
 
-            var w = buildWidget(kind);
+            var w = null; // Service cards use concise copy rather than decorative brand widgets.
             if (w) item.appendChild(w);
         });
         refreshI18n();
