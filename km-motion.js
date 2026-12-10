@@ -156,13 +156,99 @@
        ====================================================================== */
     function initNav() {
         var nav = $('.pill-nav');
-        if (!nav || nav.classList.contains('km-premium-nav')) return;
-        nav.classList.add('km-premium-nav');
-        var style=document.createElement('style'); style.textContent=".pill-nav.km-premium-nav{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:14px clamp(20px,5vw,76px)!important;border-radius:0!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--line)!important;background:var(--ink)!important;backdrop-filter:blur(16px);display:flex!important;gap:24px!important;align-items:center!important;transform:none!important;translate:none!important;scale:1!important;z-index:1100!important}.km-premium-nav .pill-logo{color:#fff!important;flex-shrink:0;font-size:26px!important}.km-premium-links{display:flex;gap:clamp(12px,2vw,30px);margin-left:auto;align-items:center}.km-premium-links a{font-size:13px;font-weight:600;text-decoration:none;color:#ddd;white-space:nowrap}.km-premium-links a:hover,.km-premium-links a.active{color:#fff}.km-premium-links a:last-child{padding:10px 15px;border-radius:8px;background:var(--accent);color:var(--ink)}.km-premium-nav .lang-toggle{margin-left:0!important}.km-premium-nav .hamburger{display:none!important}.km-premium-nav .lang-btn.active{background:var(--accent)!important;color:var(--ink)!important}.km-premium-nav .lang-btn{color:#ddd!important}.hero{padding-top:145px!important}.hero h1,.section-head h2,.reveal-text,.process-item h4,.hero-meta-num{}.hero h1{letter-spacing:-.055em!important}.hero-desc,.section-sub,.process-item p,.hero-meta-label{}.hero-meta{border-top:1px solid var(--line);padding-top:24px}.btn-primary{border-radius:9px!important}.btn-secondary{border-radius:9px!important}.btn-secondary:hover{}.btn-primary .chev{}.cap-item,.stat-card,.process-item{border-radius:14px!important}.cap-note,.cap-label{}.cap-widget,.km-widget{display:none!important}.project-card{border-radius:14px!important;box-shadow:none!important;border:1px solid var(--line)!important}.project-badge{}.cta-band{border:1px solid var(--line)!important;border-radius:18px!important}.footer{}.quick-actions,.km-nav-ctx,.km-menu-bg,.km-menu-mark,.km-menu-hl,.km-mi,.km-ma,.km-ring,.km-slide-nav,.km-slides-nav{display:none!important}.menu-overlay{inset:72px 16px auto auto!important;width:min(360px,calc(100% - 32px))!important;height:auto!important;max-height:calc(100dvh - 90px)!important;overflow:auto!important;padding:18px!important;background:var(--ink)!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:0 12px 35px #0006!important}.menu-inner{display:block!important;padding:0!important}.menu-links{display:flex!important;flex-direction:column!important;gap:5px!important}.menu-links a{font-size:17px!important;line-height:1.4!important;padding:10px 12px!important;color:#ddd!important;transform:none!important;opacity:1!important;display:block!important}.menu-links a:hover,.menu-links a.active{background:#333!important;border-radius:8px!important}.menu-side{display:none!important}.menu-private{margin:12px 0 0!important;position:static!important}.pricing-content,.calendar-container,.calendar-content,.booking-form{}.pricing-content .btn-secondary,.calendar-content .btn-secondary{}.project-body,.folder-card,.value-card,.contact-card,.pricing-card{}.eyebrow-badge,.section-label{}.eyebrow-badge .dot{}#automation>div{border:1px solid var(--line)!important;border-radius:18px!important}#automation>div>div>p:first-child{}@media(max-width:850px){.km-premium-links{display:none!important}.km-premium-nav .hamburger{display:flex!important;margin-left:0!important;background:var(--ink)!important}.km-premium-nav .lang-toggle{margin-left:auto!important}.pill-nav.km-premium-nav{gap:12px!important;padding:12px 18px!important}.hero{padding-top:110px!important}}"; document.head.appendChild(style);
-        var links=el('nav','km-premium-links'); links.setAttribute('aria-label','Main navigation');
-        $('.menu-overlay .menu-links a').forEach(function(a){var copy=a.cloneNode(true); links.appendChild(copy);});
-        var toggle=$('.lang-toggle',nav); nav.insertBefore(links,toggle||nav.lastChild);
-        refreshI18n();
+        if (!nav || nav.classList.contains('km-nav')) return;
+        nav.classList.add('km-nav');
+
+        /* --- "dev" gets its own wrapper so it can fold away --- */
+        var logo = $('.pill-logo', nav);
+        if (logo && !$('.km-logo-tail', logo)) {
+            var dot = $('.dot', logo);
+            if (dot && dot.nextSibling && dot.nextSibling.nodeType === 3) {
+                var tail = el('span', 'km-logo-tail');
+                tail.textContent = dot.nextSibling.textContent;
+                logo.replaceChild(tail, dot.nextSibling);
+            }
+        }
+
+        /* --- context chip: tells you which section you're in --- */
+        var ctx = el('div', 'km-nav-ctx',
+            '<span class="km-ctx-dot"></span><span class="km-ctx-text"></span>');
+        var langToggle = $('.lang-toggle', nav);
+        if (langToggle) nav.insertBefore(ctx, langToggle);
+        else nav.appendChild(ctx);
+
+        /* --- scroll-progress ring around the hamburger --- */
+        var ham = $('.hamburger', nav);
+        var ringFg = null;
+        if (ham) {
+            var wrap = el('div', 'km-ham-wrap');
+            ham.parentNode.insertBefore(wrap, ham);
+            wrap.appendChild(ham);
+            wrap.insertAdjacentHTML('afterbegin',
+                '<svg class="km-ring" viewBox="0 0 50 50" aria-hidden="true">' +
+                '<circle class="km-ring-bg" cx="25" cy="25" r="22"></circle>' +
+                '<circle class="km-ring-fg" cx="25" cy="25" r="22"></circle></svg>');
+            ringFg = $('.km-ring-fg', wrap);
+        }
+
+        var CIRC = 138.2;
+        var lastY = window.scrollY || 0;
+        var ticking = false;
+        var state = { scrolled: false, hidden: false, hovered: false, menu: false };
+
+        /* GSAP writes `translate:none; scale:none` inline on .pill-nav during
+           its intro tween, and inline always beats the stylesheet — so the pod
+           transform has to be written inline too. */
+        function applyPod() {
+            var hide = state.hidden && !state.menu && !REDUCED;
+            nav.style.translate = hide ? '0 -175%' : '0 0';
+            nav.style.scale = (state.scrolled && !state.hovered && !state.menu) ? '.94' : '1';
+        }
+
+        function onScroll() {
+            var y = window.scrollY || window.pageYOffset || 0;
+            var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            var p = Math.min(1, Math.max(0, y / max));
+
+            state.scrolled = y > 40;
+            nav.classList.toggle('is-scrolled', state.scrolled);
+
+            if (!REDUCED) {
+                if (y > lastY + 4 && y > 260) state.hidden = true;
+                else if (y < lastY - 4 || y < 120) state.hidden = false;
+                nav.classList.toggle('is-hidden', state.hidden && !state.menu);
+            }
+            if (Math.abs(y - lastY) > 3) lastY = y;
+
+            applyPod();
+            nav.classList.toggle('is-near-end', p > 0.72);
+            if (ringFg) ringFg.style.strokeDashoffset = String(CIRC - CIRC * p);
+            ticking = false;
+        }
+
+        nav.addEventListener('mouseenter', function () { state.hovered = true; applyPod(); });
+        nav.addEventListener('mouseleave', function () { state.hovered = false; applyPod(); });
+        window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+        }, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        onScroll();
+
+        /* --- never hide the pod while the fullscreen menu is open --- */
+        if (ham) {
+            var syncMenu = function () {
+                state.menu = ham.classList.contains('open');
+                nav.classList.toggle('is-menu-open', state.menu);
+                if (state.menu) nav.classList.remove('is-hidden');
+                applyPod();
+            };
+            if ('MutationObserver' in window) {
+                new MutationObserver(syncMenu).observe(ham, { attributes: true, attributeFilter: ['class'] });
+            }
+            ham.addEventListener('click', function () { setTimeout(syncMenu, 30); });
+        }
+
+        initNavContext(ctx);
     }
 
     /* --- section labels feeding the nav context chip --- */
@@ -417,11 +503,11 @@
     /* --- attach widgets to the capability grid --- */
     var CAP_ORDER = ['strategy', 'identity', 'build', 'copy', 'assets'];
     var CAP_NOTES = {
-        strategy: { en: 'Architecture aligned with your business processes.', nl: 'Architectuur afgestemd op jouw bedrijfsprocessen.' },
-        identity: { en: 'Connect AI models and assistants to your workflows.', nl: 'Koppel AI-modellen en assistenten aan je workflows.' },
-        build: { en: 'Build responsive applications and business dashboards.', nl: 'Bouw responsive applicaties en bedrijfsdashboards.' },
-        copy: { en: 'Automate repetitive tasks and recurring workflows.', nl: 'Automatiseer herhaaltaken en terugkerende workflows.' },
-        assets: { en: 'Connect tools, data and APIs into one system.', nl: 'Verbind tools, data en API’s in één systeem.' }
+        strategy: { en: 'Where you sit, who you beat, what you charge.', nl: 'Waar je staat, wie je verslaat, wat je vraagt.' },
+        identity: { en: 'One mark, one palette, one voice — everywhere.', nl: 'Één merk, één palet, één toon — overal.' },
+        build: { en: 'A site that loads fast and converts faster.', nl: 'Een site die snel laadt en sneller converteert.' },
+        copy: { en: 'Words that carry the price you want to charge.', nl: 'Woorden die de prijs dragen die je wilt vragen.' },
+        assets: { en: 'Every file your team needs, ready to use.', nl: 'Elk bestand dat je team nodig heeft, klaar voor gebruik.' }
     };
 
     function initCapabilities() {
@@ -452,7 +538,7 @@
                 item.appendChild(n);
             }
 
-            var w = null; // Service cards use concise copy rather than decorative brand widgets.
+            var w = buildWidget(kind);
             if (w) item.appendChild(w);
         });
         refreshI18n();
@@ -1233,7 +1319,7 @@
     function boot() {
         try { initPreloader(); } catch (e) {}
         try { initNav(); } catch (e) {}
-        // Compact menu uses the existing page toggle without extra animation.
+        try { initMenu(); } catch (e) {}
         try { initBrandSystem(); } catch (e) {}
         try { initCapabilities(); } catch (e) {}
         try { initStats(); } catch (e) {}
