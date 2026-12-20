@@ -559,9 +559,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
 
 </style>
 <link rel="stylesheet" href="km-motion.css">
-<link rel="stylesheet" href="km-slides.css">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="km-creative.css">
 </head>
-<body>
+<body class="km-creative-home">
 
 <!-- Intro Preloader (first visit only) -->
 <div class="intro-overlay" id="introOverlay">
@@ -738,8 +739,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
   <div class="container">
     <div class="hero-grid">
       <div class="hero-text reveal visible">
-        <div class="eyebrow-badge"><span class="dot"></span> <span data-en="Independent software &amp; AI studio" data-nl="Zelfstandige software- &amp; AI-studio">Independent software &amp; AI studio</span></div>
-        <h1 data-en-html="Software that &lt;span class=&quot;muted&quot;&gt;moves your business &lt;span class=&quot;km-brush-word&quot;&gt;forward.&lt;/span&gt;&lt;/span&gt;" data-nl-html="Software die &lt;span class=&quot;muted&quot;&gt;je bedrijf &lt;span class=&quot;km-brush-word&quot;&gt;vooruithelpt.&lt;/span&gt;&lt;/span&gt;">Software that <span class="muted">moves your business <span class="km-brush-word">forward.</span></span></h1>
+        <p class="hero-kicker" data-en="Independent software &amp; AI studio" data-nl="Zelfstandige software- &amp; AI-studio">Independent software &amp; AI studio</p>
+        <h1 data-en-html="Software with &lt;span class=&quot;ink-word&quot;&gt;character.&lt;/span&gt;" data-nl-html="Software met &lt;span class=&quot;ink-word&quot;&gt;karakter.&lt;/span&gt;">Software with <span class="ink-word">character.</span></h1>
         <p class="hero-desc" data-en="From custom business software and AI automation to SaaS platforms and high-quality websites. KM.dev turns complex ideas into intuitive digital products." data-nl="Van bedrijfssoftware en AI-automatisering tot SaaS-platformen en hoogwaardige websites. KM.dev vertaalt complexe ideeën naar intuïtieve digitale producten.">From custom business software and AI automation to SaaS platforms and high-quality websites. KM.dev turns complex ideas into intuitive digital products.</p>
         <div class="hero-buttons">
           <a href="contact.html" class="btn-primary" id="discussProject"><span data-en="Discuss your project" data-nl="Bespreek je project">Discuss your project</span> <span class="chev">→</span></a>
@@ -752,13 +753,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
           <div><div class="hero-meta-num">AWS</div><div class="hero-meta-label" data-en="Cloud &amp; integrations" data-nl="Cloud &amp; integraties">Cloud &amp; integrations</div></div>
         </div>
       </div>
-      <div class="hero-visual reveal visible">
-        <div class="hero-visual-bg" aria-hidden="true"></div>
-        <img class="km-creative-stamp" src="assets/km-dev-brush-logo.png" width="1254" height="1254" alt="KM.dev hand-lettered studio logo" data-en-alt="KM.dev hand-lettered studio logo" data-nl-alt="KM.dev handgetekend studiologo" decoding="async">
-        <div class="stack-card c3"><img src="foto's/vdn.png" alt="Veiligheidsdienst Nederland website" decoding="async" loading="eager"></div>
-        <div class="stack-card c2"><img src="assets/portfolio/workflowdesk-dashboard.jpg" alt="WorkFlowDesk dashboard with demo data" decoding="async" loading="eager"></div>
-        <div class="stack-card c1"><div class="stack-bar"><span></span><span></span><span></span><span class="stack-url">Kuipers Lead Intelligence</span></div><img src="assets/portfolio/kuipers-dashboard-preview.jpg" alt="Kuipers Lead Intelligence dashboard preview with fictional data" decoding="async" fetchpriority="high"></div>
-        <a class="visual-link" href="projects.html"><span data-en="Explore the portfolio" data-nl="Bekijk het portfolio">Explore the portfolio</span><span aria-hidden="true">↗</span></a>
+      <div class="hero-visual">
+        <span class="brand-swipe" aria-hidden="true"></span>
+        <img class="brand-art" src="assets/km-dev-brush-logo.png" width="1254" height="1254" alt="KM.dev" decoding="async" fetchpriority="high">
+        <span class="brand-caption" data-en="Make it work. Make it yours." data-nl="Maak het werkend. Maak het eigen.">Make it work. Make it yours.</span>
       </div>
     </div>
   </div>
@@ -1226,8 +1224,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
         if (calendarModal.classList.contains('active')) generateCalendar();
         buildRevealWords();
         if (document.readyState === 'complete'){
-            applyRevealWordEffect();
-            ScrollTrigger.refresh();
+            if (window.ScrollTrigger && ScrollTrigger.refresh) ScrollTrigger.refresh();
         }
     });
 
@@ -1315,103 +1312,29 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
         requestAnimationFrame(frame);
     });
 
-    // ---------- Hero visual mouse parallax ----------
-    const heroVisual = document.querySelector('.hero-visual');
-    const baseRotation = { c1: -2, c2: 5, c3: -5 };
-    if (heroVisual && window.matchMedia('(min-width: 861px)').matches){
-        heroVisual.addEventListener('mousemove', function(e){
-            const rect = heroVisual.getBoundingClientRect();
-            const x = (e.clientX - rect.left - rect.width/2) / rect.width;
-            const y = (e.clientY - rect.top - rect.height/2) / rect.height;
-            heroVisual.querySelectorAll('.stack-card').forEach((card, i) => {
-                const key = card.classList.contains('c1') ? 'c1' : card.classList.contains('c2') ? 'c2' : 'c3';
-                const depth = (i+1) * 6;
-                card.style.transform = `rotate(${baseRotation[key]}deg) translate(${x*depth}px, ${y*depth}px)`;
-            });
-        });
-        heroVisual.addEventListener('mouseleave', function(){
-            heroVisual.querySelectorAll('.stack-card').forEach(card => {
-                const key = card.classList.contains('c1') ? 'c1' : card.classList.contains('c2') ? 'c2' : 'c3';
-                card.style.transform = `rotate(${baseRotation[key]}deg)`;
-            });
-        });
-    }
-
-    // ---------- GSAP effects ----------
+    // ---------- Creative motion: no scroll locking and no invisible content on failure ----------
+    const motionOK = !!(window.gsap && window.gsap.version && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     gsap.registerPlugin(ScrollTrigger);
-
-    gsap.set('.pill-nav', { y: -40, opacity: 0 });
-    gsap.to('.pill-nav', { y: 0, opacity: 1, duration: .8, ease: 'power3.out', delay: .1 });
-
-    const heroTl = gsap.timeline({ delay: .2, defaults: { ease: 'power3.out' } });
-    heroTl
-        .from('.eyebrow-badge', { y: 20, opacity: 0, duration: .6 })
-        .from('.hero-text h1', { y: 30, opacity: 0, duration: .8 }, '-=.35')
-        .from('.hero-desc', { y: 20, opacity: 0, duration: .6 }, '-=.5')
-        .from('.hero-buttons > *', { y: 20, opacity: 0, duration: .6, stagger: .1 }, '-=.4')
-        .from('.hero-meta > *', { y: 16, opacity: 0, duration: .5, stagger: .08 }, '-=.35')
-        .from('.hero-visual .stack-card', { y: 40, opacity: 0, scale: .92, duration: .9, stagger: .12 }, '-=.6');
-
-    // All ScrollTrigger-based reveals are set up only after every image has
-    // finished loading (window 'load'), then refreshed once more. This avoids
-    // ScrollTrigger calculating trigger positions against a page that hasn't
-    // reached its final height yet (the #1 cause of "sections stay invisible").
-    function initScrollReveals(){
-        // Heading + grid are revealed together off ONE ScrollTrigger per
-        // section, so the heading never appears while its content is still
-        // waiting to animate in (that mismatch is what caused "empty box"
-        // gaps between a heading and its cards).
-        function revealSection(sectionSelector, itemsSelector){
-            document.querySelectorAll(sectionSelector).forEach(section => {
-                const items = section.querySelectorAll(itemsSelector);
-                if (!items.length) return;
-                gsap.from(items, {
-                    y: 28, opacity: 0, duration: .7, stagger: .08, ease: 'power2.out',
-                    scrollTrigger: { trigger: section, start: 'top 85%' }
-                });
+    if (motionOK) {
+        const intro = gsap.timeline({defaults:{ease:'power3.out'}, delay:.08});
+        intro.from('.hero-kicker', {y:16, opacity:0, duration:.45})
+             .from('.hero-text h1', {y:34, opacity:0, duration:.7}, '-=.22')
+             .from('.brand-art', {scale:.79, rotation:-10, opacity:0, duration:1, ease:'back.out(1.4)'}, '-=.65')
+             .from('.brand-swipe', {scaleX:0, transformOrigin:'left center', duration:.65}, '-=.65')
+             .from('.brand-caption', {y:8, opacity:0, duration:.4}, '-=.35')
+             .from('.hero-desc, .hero-buttons, .hero-meta', {y:14, opacity:0, duration:.45, stagger:.08}, '-=.45');
+        // One-time entrances with subtle movement only, so content remains readable.
+        if (window.ScrollTrigger && ScrollTrigger.version) {
+            document.querySelectorAll('.project-card, .cap-item, .process-item, .section-head, .cta-band').forEach(item => {
+                gsap.from(item, {y:24, duration:.7, ease:'power2.out', scrollTrigger:{trigger:item,start:'top 94%',once:true}});
             });
+            gsap.from('.reveal-text', {y:22, duration:.65, ease:'power2.out', scrollTrigger:{trigger:'.reveal-block',start:'top 90%',once:true}});
+            if(window.matchMedia('(min-width:861px) and (hover:hover)').matches){
+                gsap.to('.brand-art',{y:-24, rotation:3, ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+            }
         }
-        revealSection('.projects', '.section-head > *, .project-card');
-        revealSection('.capabilities', '.section-head > *, .cap-item');
-        revealSection('.stats-section', '.section-head > *, .stat-card');
-        revealSection('.process-section', '.section-head > *, .process-item');
-        revealSection('.footer', ':scope .footer-top > div, :scope .footer-top > .footer-col');
-
-        gsap.from('.cta-band-inner > *', {
-            y: 24, opacity: 0, duration: .7, stagger: .1, ease: 'power2.out',
-            scrollTrigger: { trigger: '.cta-band', start: 'top 88%' }
-        });
-
-        applyRevealWordEffect();
-
-        ScrollTrigger.refresh();
+        window.addEventListener('load', () => ScrollTrigger.refresh(), {once:true});
     }
-    if (document.readyState === 'complete'){ initScrollReveals(); }
-    else { window.addEventListener('load', initScrollReveals); }
-    // Safety net: if any image loads late (slow network) and shifts layout,
-    // recalculate trigger positions so nothing gets stuck off-screen.
-    window.addEventListener('load', () => setTimeout(() => ScrollTrigger.refresh(), 500));
-
-    document.querySelectorAll('.btn-primary, .btn-secondary, .quick-btn').forEach(btn => {
-        const strength = 16;
-        btn.addEventListener('mousemove', (e) => {
-            const r = btn.getBoundingClientRect();
-            const x = (e.clientX - r.left - r.width / 2) / r.width;
-            const y = (e.clientY - r.top - r.height / 2) / r.height;
-            gsap.to(btn, { x: x * strength, y: y * strength, duration: .4, ease: 'power2.out' });
-        });
-        btn.addEventListener('mouseleave', () => gsap.to(btn, { x: 0, y: 0, duration: .6, ease: 'elastic.out(1,0.4)' }));
-    });
-
-    document.querySelectorAll('.project-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - .5;
-            const y = (e.clientY - r.top) / r.height - .5;
-            gsap.to(card, { rotateY: x * 8, rotateX: -y * 8, transformPerspective: 800, duration: .5, ease: 'power2.out' });
-        });
-        card.addEventListener('mouseleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, duration: .6, ease: 'power3.out' }));
-    });
 
     hamburgerBtn.addEventListener('click', function(){
         if (menuOverlay.classList.contains('open')){
@@ -1419,7 +1342,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
         }
     });
 </script>
-<script src="km-motion.js"></script>
-<script src="km-slides.js"></script>
+
 </body>
 </html>

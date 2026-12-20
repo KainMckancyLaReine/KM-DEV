@@ -1,0 +1,76 @@
+/* KM.DEV — ink, paper and lime. A brand-first, naturally scrolling homepage. */
+.km-creative-home{--bg:#fff;--paper:#fff;--ink:#0d0d0d;--accent:#c6ff4a;--line:#e6e5df;background:white;color:var(--ink);overflow-x:clip}
+.km-creative-home .hero{padding:clamp(115px,12vw,166px) 0 56px;position:relative;background:#fff;overflow:clip;min-height:0}
+.km-creative-home .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(12px,3vw,54px);align-items:center}
+.km-creative-home .hero-text{min-width:0;position:relative}
+.km-creative-home .hero-kicker{display:flex;align-items:center;gap:12px;margin:0 0 23px;font:700 12px/1.5 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.045em}
+.km-creative-home .hero-kicker:before{content:'';display:block;width:34px;height:7px;background:var(--accent);border:1.5px solid var(--ink);border-radius:68% 34% 64% 38%;transform:rotate(-7deg);flex:none}
+.km-creative-home .hero .hero-text h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(48px,6.1vw,94px);font-weight:700;line-height:.98;letter-spacing:-.08em;max-width:none;margin:0 0 26px;overflow-wrap:normal}
+.km-creative-home .hero .hero-text h1 .ink-word{font-family:'Permanent Marker','Space Grotesk',sans-serif;display:inline-block;font-size:.81em;line-height:1.12;letter-spacing:-.09em;font-weight:400;position:relative;isolation:isolate;white-space:nowrap;transform:rotate(-3deg);color:#0d0d0d}
+.ink-word:before{content:'';position:absolute;z-index:-1;background:var(--accent);left:-.055em;right:-.07em;bottom:.03em;height:.39em;border-radius:4% 12% 9% 7% / 42% 33% 55% 40%;transform:rotate(-2deg)}
+.km-creative-home .hero-desc{font-size:clamp(16px,1.45vw,19px);max-width:510px;line-height:1.65;color:#55554f;margin-bottom:26px}
+.km-creative-home .hero-buttons{margin-bottom:30px;gap:12px;align-items:center}
+.km-creative-home .hero-buttons .btn-primary,.km-creative-home .cta-band .btn-primary{background:var(--accent);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:43% 48% 43% 47% / 48% 48% 49% 45%;padding:15px 20px;transform:rotate(-1deg);white-space:normal;text-align:center}
+.km-creative-home .hero-buttons .btn-primary .chev,.km-creative-home .cta-band .btn-primary .chev{background:var(--ink);color:var(--accent)}
+.km-creative-home .hero-buttons .btn-secondary{border:2px solid var(--ink);border-radius:48% 42% 47% 45% / 48% 45% 49% 48%;padding:15px 20px;transform:rotate(1deg)}
+.km-creative-home .hero-buttons .btn-primary:hover,.km-creative-home .hero-buttons .btn-secondary:hover{transform:rotate(0) translateY(-3px)}
+.km-creative-home .hero-price-link{padding:7px 4px;color:#242422}
+.km-creative-home .hero-meta{margin-top:0;border-top:2px solid var(--ink);gap:12px;padding-top:16px;max-width:540px}
+.km-creative-home .hero .hero-meta>div{border:0;padding:0;min-width:0}
+.km-creative-home .hero-meta-num{font-size:clamp(19px,2.1vw,29px);font-weight:700;line-height:1.1}
+.km-creative-home .hero-meta-label{font-size:12px;color:#595952}
+.km-creative-home .hero-visual{height:auto;max-width:100%;margin:0;min-width:0;aspect-ratio:1;display:grid;place-items:center;isolation:isolate}
+.km-creative-home .hero-visual .brand-art{width:100%;height:auto;max-width:620px;display:block;position:relative;z-index:1;mix-blend-mode:multiply;user-select:none;pointer-events:none}
+.km-creative-home .brand-swipe{position:absolute;z-index:0;bottom:15%;left:10%;width:79%;height:13%;background:#c6ff4a;opacity:.72;border-radius:9% 12% 14% 6% / 25% 35% 20% 30%;transform:rotate(-9deg)}
+.km-creative-home .brand-caption{position:absolute;right:4%;bottom:3%;z-index:2;color:#151515;font:400 clamp(14px,1.7vw,23px)/1.1 'Permanent Marker',cursive;transform:rotate(-5deg);text-align:right}
+.km-creative-home .km-cue,.km-creative-home .quick-actions{display:none}
+.km-creative-home .reveal-block{background:#c6ff4a;padding:clamp(40px,7vw,92px) 0;border-block:2px solid #0d0d0d;position:relative}
+.km-creative-home .reveal-block .reveal-text{font:700 clamp(26px,4vw,54px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.055em;max-width:1050px;margin:0;color:var(--ink)}
+.km-creative-home .reveal-text .word{color:inherit}
+.km-creative-home .projects{padding:clamp(65px,9vw,125px) 0;background:#fff}
+.km-creative-home .two-tone{font-size:clamp(38px,5.4vw,72px);line-height:1.02;letter-spacing:-.07em;font-weight:700}
+.km-creative-home .two-tone .strong{color:#0d0d0d}
+.km-creative-home .two-tone .muted{color:#0d0d0d;font-family:'Permanent Marker','Space Grotesk',sans-serif;font-size:.66em;font-weight:400;line-height:1.25;letter-spacing:-.055em;display:inline-block;transform:rotate(-2deg)}
+.km-creative-home .section-sub{max-width:560px;font-size:16px}
+.km-creative-home .projects-grid{gap:26px}
+.km-creative-home .project-card{border:2px solid #0d0d0d;border-radius:19px 24px 18px 22px;box-shadow:5px 5px 0 #0d0d0d;overflow:hidden;height:auto}
+.km-creative-home .project-card:nth-child(even){border-radius:24px 17px 24px 20px}
+.km-creative-home .project-card:hover{box-shadow:7px 7px 0 var(--accent);transform:translateY(-3px)}
+.km-creative-home .home-project-thumb{border-bottom:2px solid #0d0d0d}
+.km-creative-home .project-footer{background:#fff;min-width:0}
+.km-creative-home .project-name{font-family:'Space Grotesk',sans-serif;font-size:clamp(19px,2vw,26px);font-weight:700}
+.km-creative-home .home-project-thumb .project-badge{background:#c6ff4a;color:#0d0d0d;font-weight:700;border:1.5px solid #0d0d0d;box-shadow:2px 2px 0 #0d0d0d;transform:rotate(-2deg)}
+.km-creative-home .capabilities{padding:clamp(50px,7vw,90px) 0;background:#f4f3ef;border-block:2px solid #0d0d0d}
+.km-creative-home .cap-grid{gap:16px}
+.km-creative-home .cap-item{border:2px solid #0d0d0d;background:white;border-radius:18px 24px 19px 25px;box-shadow:3px 4px 0 #0d0d0d;min-height:0;padding:24px}
+.km-creative-home .cap-item:nth-child(even){border-radius:25px 17px 23px 20px}
+.km-creative-home .cap-item:hover{background:#c6ff4a;color:#0d0d0d}
+.km-creative-home .cap-item:hover .cap-copy{color:#242422}
+.km-creative-home .cap-label{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700}
+.km-creative-home .cap-icon{border:2px solid #0d0d0d;border-radius:45% 54% 46% 52%;transform:rotate(-8deg)}
+.km-creative-home .stats-section{padding:clamp(55px,8vw,100px) 0 75px}
+.km-creative-home .tech-panel{border:2px solid #0d0d0d;border-radius:25px 37px 24px 42px;box-shadow:7px 7px 0 #c6ff4a}
+.km-creative-home .tech-panel .two-tone .strong{color:white}
+.km-creative-home .tech-panel .two-tone .muted{color:#c6ff4a}
+.km-creative-home .process-section{padding-bottom:80px}
+.km-creative-home .process-item{border:2px solid #0d0d0d;border-radius:13px 22px 15px 23px;box-shadow:3px 3px 0 #0d0d0d}
+.km-creative-home .process-icon{border:2px solid #0d0d0d;border-radius:50%;font-family:'Permanent Marker',cursive;transform:rotate(-7deg)}
+.km-creative-home .cta-band{border:2px solid #0d0d0d;border-radius:30px 42px 28px 36px;box-shadow:7px 7px 0 #c6ff4a;padding:80px 26px}
+.km-creative-home .cta-band .eyebrow-badge,.km-creative-home .cta-bolt{display:none}
+.km-creative-home .cta-band h2{color:white;font-family:'Permanent Marker','Space Grotesk',sans-serif;font-size:clamp(36px,6vw,76px);line-height:1.09;letter-spacing:-.04em;font-weight:400}
+@media(min-width:861px){.km-creative-home .projects-grid .project-card:nth-child(even){margin-top:26px}.km-creative-home .projects-grid .project-card:nth-child(odd){margin-bottom:26px}}
+@media(max-width:860px){.km-creative-home .hero{padding:91px 0 36px}.km-creative-home .hero-grid{grid-template-columns:1fr;gap:4px}.km-creative-home .hero-visual{grid-row:1;width:min(76vw,350px);margin:0 auto -8px;aspect-ratio:1}.km-creative-home .hero-text{grid-row:2}.km-creative-home .brand-caption{font-size:15px;right:0;bottom:2%}.km-creative-home .hero .hero-text h1{font-size:clamp(46px,8.5vw,76px)}.km-creative-home .hero-kicker{margin-bottom:13px}.km-creative-home .cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.km-creative-home .container{padding-inline:22px}.km-creative-home .hero{padding-top:76px}.km-creative-home .hero-visual{width:min(70vw,280px);margin-bottom:0}.km-creative-home .brand-caption{font-size:12px;bottom:1%}.km-creative-home .hero .hero-text h1{font-size:clamp(40px,10.6vw,62px);margin-bottom:19px;letter-spacing:-.075em}.km-creative-home .hero-kicker{font-size:10px;gap:8px}.km-creative-home .hero-desc{font-size:15px;margin-bottom:19px}.km-creative-home .hero-buttons{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:23px}.km-creative-home .hero-buttons .btn-primary,.km-creative-home .hero-buttons .btn-secondary{font-size:12.5px;line-height:1.25;min-height:52px;padding:10px 12px;justify-content:center;gap:5px;min-width:0}.km-creative-home .hero-buttons .chev{width:24px;height:24px;flex-shrink:0}.km-creative-home .hero-price-link{grid-column:1/-1;width:auto;justify-self:start;padding:4px 0}.km-creative-home .hero-meta-label{font-size:10px}.km-creative-home .hero-meta-num{font-size:20px}.km-creative-home .projects-grid,.km-creative-home .cap-grid{grid-template-columns:1fr;gap:20px}.km-creative-home .cta-band{padding:48px 20px}.km-creative-home .project-footer{padding:17px}.km-creative-home .cap-item{padding:20px}.km-creative-home .two-tone{font-size:clamp(36px,10vw,52px)}}
+@media(max-width:350px){.km-creative-home .container{padding-inline:16px}.km-creative-home .hero-buttons{grid-template-columns:1fr}.km-creative-home .hero-buttons .btn-primary,.km-creative-home .hero-buttons .btn-secondary{justify-content:center}.km-creative-home .hero .hero-text h1{font-size:39px}}
+@media(prefers-reduced-motion:reduce){.km-creative-home *, .km-creative-home *::before,.km-creative-home *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Carry the paper / ink / lime brand to portfolio and contact without changing
+   the existing screenshots, filters, forms or project links. */
+.km-creative-inner{--bg:#fff;--paper:#fff;background:#fff}
+.km-creative-inner .projects-intro h1,.km-creative-inner .contact-intro h1{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.065em;line-height:1.04}
+.km-creative-inner .projects-intro h1 .muted,.km-creative-inner .contact-intro h1 .muted{font-family:'Permanent Marker','Space Grotesk',sans-serif;font-weight:400;font-size:.86em;letter-spacing:-.07em;color:#0d0d0d;padding-inline:.06em}
+.km-creative-inner .project-card{border:2px solid #0d0d0d;border-radius:20px 24px 18px 22px;box-shadow:4px 4px 0 #0d0d0d}
+.km-creative-inner .project-card:hover{box-shadow:5px 5px 0 #c6ff4a}
+.km-creative-inner .project-thumb{border-bottom:2px solid #0d0d0d}
+.km-creative-inner .btn-primary{box-shadow:3px 3px 0 #c6ff4a}
+.km-creative-inner .btn-primary:hover{box-shadow:4px 4px 0 #c6ff4a}
