@@ -119,7 +119,7 @@
        so moving between pages never costs the visitor a second.
        ====================================================================== */
     function initPreloader() {
-        if (REDUCED) return;
+        if (REDUCED || document.body.hasAttribute('data-km-brand-preload')) return;
         if (document.querySelector('.km-pre')) return;
 
         var seen = false;

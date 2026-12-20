@@ -3,6 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="stylesheet" href="km-brand-motion.css">
+<script>
+(function(){
+  try{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('km-brand-intro-v1')) return;
+    sessionStorage.setItem('km-brand-intro-v1','1');
+    document.documentElement.classList.add('km-brand-loading');
+    setTimeout(function(){document.documentElement.classList.remove('km-brand-loading');},3200);
+  }catch(e){}
+})();
+</script>
 <meta name="theme-color" content="#0d0d0d">
 <title>Contact — KM.dev</title>
 <meta name="description" content="Get in touch with KM.dev — the brand system for founders ready to scale, based in Amsterdam, Netherlands.">
@@ -329,7 +340,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="km-creative.css">
 </head>
-<body class="km-creative-inner">
+<body class="km-creative-inner" data-km-brand-preload>
+<div class="km-brand-preload" role="status" aria-label="KM.dev loading">
+  <div class="km-brand-preload__art" aria-hidden="true">
+    <img class="km-brand-preload__logo" src="assets/km-dev-brush-logo.png" alt="" width="1254" height="1254" fetchpriority="high">
+    <span class="km-brand-preload__rail"></span>
+    <span class="km-brand-preload__pointer"></span>
+    <span class="km-brand-preload__burst"><i></i><i></i><i></i></span>
+  </div>
+  <span class="km-brand-preload__curtain" aria-hidden="true"></span>
+  <button class="km-brand-preload__skip" type="button" data-en="Skip intro" data-nl="Intro overslaan">Skip intro</button>
+</div>
 
 <!-- Pill Nav -->
 <div class="pill-nav">
@@ -844,5 +865,6 @@
     });
 </script>
 <script src="km-motion.js"></script>
+<script src="km-brand-motion.js"></script>
 </body>
 </html>

@@ -3,6 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="stylesheet" href="km-brand-motion.css">
+<script>
+(function(){
+  try{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('km-brand-intro-v1')) return;
+    sessionStorage.setItem('km-brand-intro-v1','1');
+    document.documentElement.classList.add('km-brand-loading');
+    setTimeout(function(){document.documentElement.classList.remove('km-brand-loading');},3200);
+  }catch(e){}
+})();
+</script>
 <meta name="theme-color" content="#0d0d0d">
 <title>KM.dev — Software, AI & Cloud Solutions</title>
 <meta name="description" content="KM.dev builds custom software, AI automation, SaaS platforms and websites for ambitious businesses.">
@@ -562,7 +573,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="km-creative.css">
 </head>
-<body class="km-creative-home">
+<body class="km-creative-home" data-km-brand-preload>
+<div class="km-brand-preload" role="status" aria-label="KM.dev loading">
+  <div class="km-brand-preload__art" aria-hidden="true">
+    <img class="km-brand-preload__logo" src="assets/km-dev-brush-logo.png" alt="" width="1254" height="1254" fetchpriority="high">
+    <span class="km-brand-preload__rail"></span>
+    <span class="km-brand-preload__pointer"></span>
+    <span class="km-brand-preload__burst"><i></i><i></i><i></i></span>
+  </div>
+  <span class="km-brand-preload__curtain" aria-hidden="true"></span>
+  <button class="km-brand-preload__skip" type="button" data-en="Skip intro" data-nl="Intro overslaan">Skip intro</button>
+</div>
 
 <!-- Intro Preloader (first visit only) -->
 <div class="intro-overlay" id="introOverlay">
@@ -755,6 +776,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
       </div>
       <div class="hero-visual">
         <span class="brand-swipe" aria-hidden="true"></span>
+        <span class="km-hero-burst" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="km-hero-pointer" aria-hidden="true"></span>
         <img class="brand-art" src="assets/km-dev-brush-logo.png" width="1254" height="1254" alt="KM.dev" decoding="async" fetchpriority="high">
         <span class="brand-caption" data-en="Make it work. Make it yours." data-nl="Maak het werkend. Maak het eigen.">Make it work. Make it yours.</span>
       </div>
@@ -1312,36 +1335,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
         requestAnimationFrame(frame);
     });
 
-    // ---------- Creative motion: no scroll locking and no invisible content on failure ----------
-    const motionOK = !!(window.gsap && window.gsap.version && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    gsap.registerPlugin(ScrollTrigger);
-    if (motionOK) {
-        const intro = gsap.timeline({defaults:{ease:'power3.out'}, delay:.08});
-        intro.from('.hero-kicker', {y:16, opacity:0, duration:.45})
-             .from('.hero-text h1', {y:34, opacity:0, duration:.7}, '-=.22')
-             .from('.brand-art', {scale:.79, rotation:-10, opacity:0, duration:1, ease:'back.out(1.4)'}, '-=.65')
-             .from('.brand-swipe', {scaleX:0, transformOrigin:'left center', duration:.65}, '-=.65')
-             .from('.brand-caption', {y:8, opacity:0, duration:.4}, '-=.35')
-             .from('.hero-desc, .hero-buttons, .hero-meta', {y:14, opacity:0, duration:.45, stagger:.08}, '-=.45');
-        // One-time entrances with subtle movement only, so content remains readable.
-        if (window.ScrollTrigger && ScrollTrigger.version) {
-            document.querySelectorAll('.project-card, .cap-item, .process-item, .section-head, .cta-band').forEach(item => {
-                gsap.from(item, {y:24, duration:.7, ease:'power2.out', scrollTrigger:{trigger:item,start:'top 94%',once:true}});
-            });
-            gsap.from('.reveal-text', {y:22, duration:.65, ease:'power2.out', scrollTrigger:{trigger:'.reveal-block',start:'top 90%',once:true}});
-            if(window.matchMedia('(min-width:861px) and (hover:hover)').matches){
-                gsap.to('.brand-art',{y:-24, rotation:3, ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
-            }
-        }
-        window.addEventListener('load', () => ScrollTrigger.refresh(), {once:true});
-    }
-
     hamburgerBtn.addEventListener('click', function(){
-        if (menuOverlay.classList.contains('open')){
+        if (menuOverlay.classList.contains('open') && !matchMedia('(prefers-reduced-motion: reduce)').matches){
             gsap.fromTo('.menu-links a, .menu-side > *', { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .06, ease: 'power3.out', delay: .15 });
         }
     });
 </script>
 
+<script src="km-brand-motion.js"></script>
 </body>
 </html>
