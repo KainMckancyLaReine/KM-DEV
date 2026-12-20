@@ -314,7 +314,7 @@
        ====================================================================== */
     function initMenu() {
         var overlay = $('.menu-overlay');
-        if (!overlay || overlay.classList.contains('km-menu')) return;
+        if (!overlay || overlay.classList.contains('km-menu') || overlay.classList.contains('km-art-menu')) return;
         overlay.classList.add('km-menu');
 
         overlay.insertAdjacentHTML('afterbegin',

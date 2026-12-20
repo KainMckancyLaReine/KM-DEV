@@ -391,6 +391,7 @@
     }
 </style>
 <link rel="stylesheet" href="km-motion.css">
+<link rel="stylesheet" href="km-art-menu.css?v=1">
 </head>
 <body data-km-brand-preload>
 <div class="km-brand-preload" role="status" aria-label="KM.dev loading">
@@ -413,47 +414,26 @@
         <button class="lang-btn active" data-lang="en">EN</button>
         <button class="lang-btn" data-lang="nl">NL</button>
     </div>
-    <button class="hamburger" id="hamburgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="menuOverlay"><span></span><span></span><span></span></button>
 </div>
 
 <!-- Fullscreen menu overlay -->
-<div class="menu-overlay" id="menuOverlay">
-    <div class="menu-inner">
-        <nav class="menu-links">
-            <a href="index.html" data-en="Home" data-nl="Home">Home</a>
-            <a href="projects.html" data-en="Projects" data-nl="Projecten">Projects</a>
-            <a href="brand-system.html" data-en="Brand system" data-nl="Brand system">Brand system</a>
-            <a href="pricing.html" data-en="Pricing" data-nl="Prijzen">Pricing</a>
-            <a href="about.html" class="active" data-en="About" data-nl="Over ons">About</a>
-            <a href="contact.html" data-en="Contact" data-nl="Contact">Contact</a>
-        </nav>
-
-        <!-- Private workspace access — bewust apart van de hoofdnavigatie -->
-        <div class="menu-private">
-            <span class="mp-tag">Restricted / 01</span>
-            <a href="login.html" class="mp-link">
-                <span class="mp-dot"></span>
-                <span data-en="Private workspace" data-nl="Privé workspace">Privé workspace</span>
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
-            </a>
-        </div>
-
-        <div class="menu-side">
-            <div>
-                <div class="menu-badge"><span class="dot"></span> <span data-en="Discuss your project" data-nl="Bespreek je project">Discuss your project</span></div>
-                <div class="mono" style="font-size:13px;color:rgba(255,255,255,.4);" data-en="Based in Amsterdam, NL" data-nl="Gevestigd in Amsterdam, NL">Based in Amsterdam, NL</div>
-                <div class="menu-socials">
-                    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg></a>
-                    <a href="https://www.linkedin.com/in/kain-mckancy/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4.5a2.5 2.5 0 0 1 5 0V17"/></svg></a>
-                    <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
-                </div>
-            </div>
-            <div class="menu-cta">
-                <a href="mailto:km.devsupport@gmail.com">km.devsupport@gmail.com</a><br><br>
-                <a href="#" class="btn-primary" id="menuScheduleCall" style="background:var(--accent);color:var(--ink);border-color:var(--accent);"><span data-en="Plan a call" data-nl="Plan een gesprek">Plan a call</span> <span class="chev" style="background:var(--ink);color:var(--accent);">→</span></a>
-            </div>
-        </div>
+<div class="menu-overlay km-art-menu" id="menuOverlay" aria-hidden="true" inert role="dialog" aria-label="Menu">
+  <div class="kam-shell">
+    <nav class="kam-nav" aria-label="Main navigation">
+      <a class="kam-link" href="index.html" style="--i:0"><span class="kam-label" data-en="Home" data-nl="Home">Home</span><span class="kam-arrow" aria-hidden="true"></span></a>
+      <a class="kam-link" href="projects.html" style="--i:1"><span class="kam-label" data-en="Projects" data-nl="Projecten">Projects</span><span class="kam-arrow" aria-hidden="true"></span></a>
+      <a class="kam-link" href="brand-system.html" style="--i:2"><span class="kam-label" data-en="Brand system" data-nl="Brand system">Brand system</span><span class="kam-arrow" aria-hidden="true"></span></a>
+      <a class="kam-link" href="pricing.html" style="--i:3"><span class="kam-label" data-en="Pricing" data-nl="Prijzen">Pricing</span><span class="kam-arrow" aria-hidden="true"></span></a>
+      <a class="kam-link" href="about.html" style="--i:4" aria-current="page"><span class="kam-label" data-en="About" data-nl="Over ons">About</span><span class="kam-arrow" aria-hidden="true"></span></a>
+      <a class="kam-link" href="contact.html" style="--i:5"><span class="kam-label" data-en="Contact" data-nl="Contact">Contact</span><span class="kam-arrow" aria-hidden="true"></span></a>
+    </nav>
+    <div class="kam-art" aria-hidden="true"><div class="kam-print"></div><div class="kam-logo-paper"><img src="assets/km-dev-brush-logo.png" alt="" width="1254" height="1254"></div><div class="kam-doodle"><span></span><span></span><span></span></div><img class="kam-pen" src="assets/km-logo-cursor.svg" alt="" width="36" height="36"></div>
+    <div class="kam-bottom">
+      <div class="kam-contact"><a href="mailto:km.devsupport@gmail.com">km.devsupport@gmail.com</a><a href="https://www.linkedin.com/in/kain-mckancy/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="login.html" class="kam-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-en="Private workspace" data-nl="Privé workspace">Private workspace</span></a></div>
+      <a href="#" class="kam-call" id="menuScheduleCall"><span data-en="Plan a call" data-nl="Plan een gesprek">Plan a call</span><span class="kam-arrow" aria-hidden="true"></span></a>
     </div>
+  </div>
 </div>
 
 <!-- Floating quick actions -->
@@ -693,20 +673,7 @@
 
 <script>
     // ---------- Hamburger + overlay ----------
-    const hamburgerBtn = document.getElementById('hamburgerBtn');
-    const menuOverlay = document.getElementById('menuOverlay');
-    hamburgerBtn.addEventListener('click', function(){
-        const isOpen = menuOverlay.classList.toggle('open');
-        hamburgerBtn.classList.toggle('open', isOpen);
-        document.body.style.overflow = isOpen ? 'hidden' : 'auto';
-    });
-    menuOverlay.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', function(){
-            menuOverlay.classList.remove('open');
-            hamburgerBtn.classList.remove('open');
-            document.body.style.overflow = 'auto';
-        });
-    });
+    // Menu interaction is handled by the shared km-art-menu.js.
 
     // ---------- Calendar ----------
     let currentDate = new Date();
@@ -1081,11 +1048,7 @@
         card.addEventListener('mouseleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, duration: .6, ease: 'power3.out' }));
     });
 
-    hamburgerBtn.addEventListener('click', function(){
-        if (menuOverlay.classList.contains('open')){
-            gsap.fromTo('.menu-links a, .menu-side > *', { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .06, ease: 'power3.out', delay: .15 });
-        }
-    });
+
 </script>
 
 <!-- Safety net: runs independently of the script above, so it still works
@@ -1109,5 +1072,6 @@
 </script>
 <script src="km-motion.js"></script>
 <script src="km-brand-motion.js"></script>
+<script src="km-art-menu.js?v=1"></script>
 </body>
 </html>

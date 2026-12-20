@@ -1,0 +1,80 @@
+/* KM.dev — shared menu, drawn like the signature mark. */
+@media (any-pointer:fine){
+html,body,body *{cursor:url("assets/km-logo-cursor.svg") 5 4,auto!important}
+body input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]),body textarea,body [contenteditable=true]{cursor:text!important}
+body :disabled{cursor:not-allowed!important}
+}
+#menuOverlay.km-art-menu{--art-ink:#0d0d0d;--art-lime:#c6ff4a;--art-paper:#f9f8f4;position:fixed;inset:0;z-index:999!important;display:block!important;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0!important;background:var(--art-paper)!important;color:var(--art-ink)!important;opacity:1!important;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0 round 0 0 36% 12%);transition:clip-path .54s cubic-bezier(.76,0,.24,1),visibility 0s .54s;isolation:isolate;text-align:left;scrollbar-color:#0d0d0d transparent;}
+#menuOverlay.km-art-menu.open{visibility:visible;pointer-events:auto;clip-path:inset(0 0 0 0 round 0);transition:clip-path .72s cubic-bezier(.76,0,.24,1),visibility 0s;}
+body.km-art-open .pill-nav{z-index:1001!important}
+body.km-art-open .quick-actions{visibility:hidden!important}
+#menuOverlay .kam-shell{position:relative;width:min(1240px,100% - 96px);margin:0 auto;padding:clamp(110px,13vh,152px) 0 max(30px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(38px,6vw,102px);align-items:center;min-height:100%;box-sizing:border-box}
+#menuOverlay .kam-nav{display:flex;flex-direction:column;gap:0;min-width:0;position:relative}
+#menuOverlay .kam-link{--turn:0deg;position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;isolation:isolate;padding:7px 10px 11px 6px;border-bottom:1px solid #0d0d0d36;text-decoration:none!important;color:#0d0d0d!important;font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(38px,5vw,76px);font-weight:700;line-height:1.04;letter-spacing:-.075em;max-width:100%;min-height:60px;opacity:1;transform-origin:left center}
+#menuOverlay .kam-link:first-child{border-top:1px solid #0d0d0d36}
+#menuOverlay .kam-link:nth-child(2n){--turn:-1.6deg}
+#menuOverlay .kam-link:nth-child(2n+1){--turn:1deg}
+#menuOverlay .kam-link::before{content:"";position:absolute;z-index:-1;left:-5px;right:9px;top:15%;bottom:14%;background:#c6ff4a;border-radius:26% 7% 22% 6% / 25% 35% 17% 30%;transform:scaleX(0) rotate(var(--turn));transform-origin:left;transition:transform .32s cubic-bezier(.22,.8,.25,1)}
+#menuOverlay .kam-link:is(:hover,:focus-visible,[aria-current=page])::before{transform:scaleX(1) rotate(var(--turn))}
+#menuOverlay .kam-label{display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1);min-width:0}
+#menuOverlay .kam-link:hover .kam-label,#menuOverlay .kam-link:focus-visible .kam-label{transform:translateX(7px) rotate(-1deg)}
+#menuOverlay .kam-arrow{display:block;position:relative;width:27px;height:27px;flex-shrink:0;transform:rotate(-8deg);transition:transform .25s ease}
+#menuOverlay .kam-arrow::before{content:"";position:absolute;width:24px;height:3px;left:1px;top:13px;border-radius:99px;background:#0d0d0d;transform:rotate(-45deg)}
+#menuOverlay .kam-arrow::after{content:"";position:absolute;width:13px;height:13px;top:3px;right:3px;border-top:3px solid #0d0d0d;border-right:3px solid #0d0d0d;border-radius:2px}
+#menuOverlay .kam-link:hover .kam-arrow{transform:translate(3px,-3px) rotate(-8deg)}
+#menuOverlay .kam-art{position:relative;aspect-ratio:1/1;min-width:0;display:grid;place-items:center;isolation:isolate;perspective:700px}
+#menuOverlay .kam-print{position:absolute;width:87%;height:90%;background:#c6ff4a;border:2.5px solid #0d0d0d;box-shadow:7px 7px 0 #0d0d0d;border-radius:9% 5% 7% 6% / 5% 9% 6% 8%;transform:rotate(-7deg);overflow:hidden}
+#menuOverlay .kam-print::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(130deg,transparent 0 12px,#0d0d0d0c 12px 13px);pointer-events:none}
+#menuOverlay .kam-logo-paper{position:relative;width:78%;aspect-ratio:1/1;background:#fff;border:2.5px solid #0d0d0d;border-radius:4% 8% 6% 4%;box-shadow:5px 5px 0 #0d0d0d;transform:rotate(7deg);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#menuOverlay .kam-logo-paper img{display:block;width:100%;height:100%;object-fit:contain}
+#menuOverlay .kam-art[data-art="1"] .kam-logo-paper{transform:translate(-3%,2%) rotate(-5deg)}
+#menuOverlay .kam-art[data-art="2"] .kam-logo-paper{transform:translate(2%,-3%) rotate(12deg) scale(.96)}
+#menuOverlay .kam-art[data-art="3"] .kam-logo-paper{transform:translate(3%,1%) rotate(-3deg) scale(1.02)}
+#menuOverlay .kam-art[data-art="4"] .kam-logo-paper{transform:translate(-2%,-2%) rotate(10deg)}
+#menuOverlay .kam-art[data-art="5"] .kam-logo-paper{transform:translate(0,-3%) rotate(-5deg) scale(1.03)}
+#menuOverlay .kam-pen{position:absolute;width:25%;height:auto;right:-2%;bottom:-1%;filter:drop-shadow(3px 4px 0 #f9f8f4);transform:rotate(9deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#menuOverlay .kam-art[data-art] .kam-pen{transform:translate(-14%,-6%) rotate(-8deg)}
+#menuOverlay .kam-doodle{position:absolute;left:-2%;top:1%;width:18%;height:18%;transform:rotate(-10deg);pointer-events:none}
+#menuOverlay .kam-doodle span{position:absolute;width:12%;height:48%;background:#0d0d0d;border-radius:70% 40% 60% 48%;transform-origin:bottom center;left:44%;top:16%;transform:rotate(var(--ray));}
+#menuOverlay .kam-doodle span:nth-child(1){--ray:-49deg}
+#menuOverlay .kam-doodle span:nth-child(2){--ray:0deg;top:0}
+#menuOverlay .kam-doodle span:nth-child(3){--ray:48deg}
+#menuOverlay .kam-bottom{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;margin-top:30px;border-top:2px solid #0d0d0d;padding-top:22px}
+#menuOverlay .kam-contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;min-width:0}
+#menuOverlay .kam-contact a,#menuOverlay .kam-private{font-family:'Inter',sans-serif;font-size:clamp(12px,1.2vw,15px);font-weight:650;color:#0d0d0d!important;text-decoration:none;overflow-wrap:anywhere}
+#menuOverlay .kam-contact a:hover,#menuOverlay .kam-private:hover{text-decoration:underline}
+#menuOverlay .kam-call{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;border:2px solid #0d0d0d;border-radius:45% 48% 43% 46% / 25% 26% 24% 28%;padding:12px 19px;background:#c6ff4a;box-shadow:3px 4px 0 #0d0d0d;color:#0d0d0d!important;font:700 15px/1.2 'Inter',sans-serif;text-decoration:none;transition:transform .22s}
+#menuOverlay .kam-call:hover{transform:rotate(-2deg) translateY(-2px)}
+#menuOverlay .kam-call .kam-arrow{width:24px;height:23px}
+#menuOverlay .kam-private{display:inline-flex;align-items:center;gap:5px}
+#menuOverlay .kam-private svg{width:14px;height:14px}
+#menuOverlay :focus-visible{outline:2px dashed #0d0d0d;outline-offset:3px}
+#menuOverlay.open .kam-link{animation:kam-ink-in .56s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(100ms + var(--i)*55ms)}
+#menuOverlay.open .kam-print{animation:kam-print-in .85s .1s cubic-bezier(.18,.8,.24,1.14) both}
+#menuOverlay.open .kam-logo-paper{animation:kam-paper-in .75s .2s cubic-bezier(.2,.8,.23,1.12) both}
+#menuOverlay.open .kam-doodle span{animation:kam-ray .45s .55s cubic-bezier(.2,.8,.2,1.55) both}
+#menuOverlay.open .kam-pen{animation:kam-cursor-in .69s .42s cubic-bezier(.19,.8,.22,1.24) both}
+#menuOverlay.open .kam-bottom{animation:kam-bottom-in .52s .49s ease both}
+@keyframes kam-ink-in{from{clip-path:inset(0 100% 0 0);opacity:0;transform:translateX(-22px) rotate(-2deg)}to{clip-path:inset(0 -10px 0 -12px);opacity:1;transform:none}}
+@keyframes kam-print-in{from{clip-path:inset(100% 0 0 0);transform:translateY(40px) rotate(-20deg)}to{clip-path:inset(-12px -12px -12px -12px);transform:rotate(-7deg)}}
+@keyframes kam-paper-in{from{opacity:0;transform:translate(30px,-30px) rotate(23deg) scale(.72)}to{opacity:1}}
+@keyframes kam-ray{from{opacity:0;transform:rotate(var(--ray)) scaleY(0)}to{opacity:1;transform:rotate(var(--ray)) scaleY(1)}}
+@keyframes kam-cursor-in{from{opacity:0;transform:translate(25px,25px) rotate(30deg) scale(.6)}to{opacity:1}}
+@keyframes kam-bottom-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:780px){
+#menuOverlay .kam-shell{width:calc(100% - 40px);padding-top:max(86px,calc(env(safe-area-inset-top) + 77px));display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:100%}
+#menuOverlay .kam-art{order:-1;align-self:center;width:min(100%,290px);aspect-ratio:2.65;margin:10px 0 14px;perspective:none}
+#menuOverlay .kam-print{width:90%;height:77%;transform:rotate(-4deg);box-shadow:4px 4px 0 #0d0d0d}
+#menuOverlay .kam-logo-paper{width:43%;transform:rotate(7deg);border-width:2px;box-shadow:3px 3px 0 #0d0d0d}
+#menuOverlay .kam-pen{width:19%;right:5%;bottom:3%}
+#menuOverlay .kam-doodle{left:6%;top:0;width:17%;height:52%}
+#menuOverlay .kam-link{font-size:clamp(31px,8.5vw,44px);min-height:0;padding:8px 8px 9px 3px;line-height:1.12;letter-spacing:-.065em}
+#menuOverlay .kam-arrow{transform:scale(.8) rotate(-8deg)}
+#menuOverlay .kam-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:13px;margin-top:22px;padding-top:15px;margin-bottom:8px}
+#menuOverlay .kam-contact{gap:9px 15px;width:100%}
+#menuOverlay .kam-call{font-size:14px;padding:10px 14px}
+}
+@media(max-width:350px){#menuOverlay .kam-shell{width:calc(100% - 28px)}#menuOverlay .kam-link{font-size:30px}#menuOverlay .kam-art{width:245px}}
+@media(prefers-reduced-motion:reduce){#menuOverlay.km-art-menu,#menuOverlay.km-art-menu *{transition:none!important;animation:none!important}}
+/* Release entrance animations afterwards so hover/focus remain interactive. */
+#menuOverlay.open .kam-logo-paper,#menuOverlay.open .kam-pen{animation-fill-mode:backwards}
