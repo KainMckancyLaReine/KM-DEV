@@ -36,7 +36,7 @@
   "mainEntity": {
     "@type": "Organization",
     "name": "KM.dev",
-    "email": "kkain25@gmail.com",
+    "email": "km.devsupport@gmail.com",
     "sameAs": ["https://www.linkedin.com/in/kain-mckancy/"],
     "identifier": { "@type": "PropertyValue", "name": "KVK", "value": "42141766" },
     "address": { "@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL" }
@@ -363,7 +363,7 @@
 
         <div class="menu-side">
             <div>
-                <div class="menu-badge"><span class="dot"></span> <span data-en="1 spot open — Q3" data-nl="1 plek vrij — Q3">1 spot open — Q3</span></div>
+                <div class="menu-badge"><span class="dot"></span> <span data-en="Discuss your project" data-nl="Bespreek je project">Discuss your project</span></div>
                 <div class="mono" style="font-size:13px;color:rgba(255,255,255,.4);" data-en="Based in Amsterdam, NL" data-nl="Gevestigd in Amsterdam, NL">Based in Amsterdam, NL</div>
                 <div class="menu-socials">
                     <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg></a>
@@ -372,7 +372,7 @@
                 </div>
             </div>
             <div class="menu-cta">
-                <a href="mailto:kkain25@gmail.com">kkain25@gmail.com</a><br><br>
+                <a href="mailto:km.devsupport@gmail.com">km.devsupport@gmail.com</a><br><br>
                 <a href="#" class="btn-primary" id="menuScheduleCall" style="background:var(--accent);color:var(--ink);border-color:var(--accent);"><span data-en="Plan a call" data-nl="Plan een gesprek">Plan a call</span> <span class="chev" style="background:var(--ink);color:var(--accent);">→</span></a>
             </div>
         </div>
@@ -381,7 +381,7 @@
 
 <!-- Floating quick actions -->
 <div class="quick-actions">
-    <a href="mailto:kkain25@gmail.com" class="quick-btn" aria-label="Email us"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    <a href="mailto:km.devsupport@gmail.com" class="quick-btn" aria-label="Email us"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
     <button class="quick-btn" id="quickCalendar" aria-label="Schedule a call"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></button>
 </div>
 
@@ -393,7 +393,7 @@
             <div class="calendar-header">
                 <div class="pill-logo">KM<span class="dot">.</span>dev</div>
                 <h2 class="calendar-title" data-en="Schedule a Call" data-nl="Plan een gesprek">Schedule a Call</h2>
-                <p class="calendar-subtitle" data-en="Select a date and time that works for you. We'll send a confirmation email with the meeting details." data-nl="Kies een datum en tijd die jou uitkomt. We sturen een bevestigingsmail met de details.">Select a date and time that works for you. We'll send a confirmation email with the meeting details.</p>
+                <p class="calendar-subtitle" data-en="Choose your preferred date and time, then open your email app to request the appointment. No time is reserved yet." data-nl="Kies je voorkeursdatum en -tijd en vraag de afspraak aan via je mailapp. Er wordt nog geen tijd gereserveerd.">Choose your preferred date and time, then open your email app to request the appointment. No time is reserved yet.</p>
                 <div class="calendar-duration"><div class="calendar-duration-icon">30</div><span data-en="30 minute meeting" data-nl="30 minuten gesprek">30 minute meeting</span></div>
             </div>
             <div class="calendar-view-selector">
@@ -409,12 +409,12 @@
                 <div class="form-group"><label for="calName" class="form-label" data-en="Your Name" data-nl="Je naam">Your Name</label><input type="text" id="calName" class="form-input" placeholder="Enter your name" data-en-placeholder="Enter your name" data-nl-placeholder="Vul je naam in"></div>
                 <div class="form-group"><label for="calEmail" class="form-label" data-en="Email Address" data-nl="E-mailadres">Email Address</label><input type="email" id="calEmail" class="form-input" placeholder="Enter your email" data-en-placeholder="Enter your email" data-nl-placeholder="Vul je e-mail in"></div>
                 <div class="form-group"><label for="calMessage" class="form-label" data-en="Project Details (Optional)" data-nl="Projectdetails (optioneel)">Project Details (Optional)</label><textarea id="calMessage" class="form-textarea" placeholder="Tell us about your project" data-en-placeholder="Tell us about your project" data-nl-placeholder="Vertel ons over je project"></textarea></div>
-                <button class="form-submit-cal" id="confirmBooking" data-en="Confirm Booking" data-nl="Bevestig boeking">Confirm Booking</button>
+                <button class="form-submit-cal" id="confirmBooking" data-en="Open email request" data-nl="Open e-mailaanvraag">Open email request</button>
             </div>
             <div class="booking-success" id="bookingSuccess">
                 <div class="booking-success-icon">✓</div>
-                <h3 data-en="Booking confirmed!" data-nl="Boeking bevestigd!">Booking confirmed!</h3>
-                <p data-en="We've sent a confirmation to your email." data-nl="We hebben een bevestiging naar je e-mail gestuurd.">We've sent a confirmation to your email.</p>
+                <h3 data-en="Email request prepared" data-nl="E-mailaanvraag voorbereid">Email request prepared</h3>
+                <p data-en="Send the request in your email app. Your appointment is confirmed only once we reply." data-nl="Verstuur je aanvraag in je mailapp. Je afspraak is pas bevestigd na onze reactie.">Send the request in your email app. Your appointment is confirmed only once we reply.</p>
                 <div class="booking-success-detail">
                     <strong id="successDate">—</strong>
                     <span id="successTime">—</span>
@@ -459,10 +459,10 @@
     <div class="container">
         <div class="contact-grid">
             <div class="contact-info">
-                <div class="contact-details">
+                <div class="contact-details"><div class="contact-item"><div class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5A18 18 0 0 1 3.6 5.7 2 2 0 0 1 5.6 3.5h3l1.5 5-2.3 2.3a14 14 0 0 0 5.4 5.4l2.3-2.3z"/></svg></div><div class="contact-item-content"><h3 data-en="Phone" data-nl="Telefoon">Phone</h3><a href="tel:+31631462043">+31 6 31 46 20 43</a></div></div>
                     <div class="contact-item">
                         <div class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
-                        <div class="contact-item-content"><h3 data-en="Email" data-nl="E-mail">Email</h3><a href="mailto:kkain25@gmail.com">kkain25@gmail.com</a></div>
+                        <div class="contact-item-content"><h3 data-en="Email" data-nl="E-mail">Email</h3><a href="mailto:km.devsupport@gmail.com">km.devsupport@gmail.com</a></div>
                     </div>
                     <div class="contact-item">
                         <div class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13.5h6M9 17h4"/></svg></div>
@@ -486,12 +486,12 @@
                     <div class="form-group"><label for="email" class="form-label" data-en="Email Address" data-nl="E-mailadres">Email Address</label><input type="email" id="email" class="form-input" placeholder="Enter your email" data-en-placeholder="Enter your email" data-nl-placeholder="Vul je e-mail in" required></div>
                     <div class="form-group"><label for="subject" class="form-label" data-en="Subject" data-nl="Onderwerp">Subject</label><input type="text" id="subject" class="form-input" placeholder="What's this about?" data-en-placeholder="What's this about?" data-nl-placeholder="Waar gaat het over?"></div>
                     <div class="form-group"><label for="message" class="form-label" data-en="Your Message" data-nl="Je bericht">Your Message</label><textarea id="message" class="form-textarea" placeholder="Tell us about your project" data-en-placeholder="Tell us about your project" data-nl-placeholder="Vertel ons over je project" required></textarea></div>
-                    <button type="submit" class="form-submit" data-en="Send message →" data-nl="Verstuur bericht →">Send message →</button>
+                    <button type="submit" class="form-submit" data-en="Open email →" data-nl="Open e-mail →">Open email →</button>
                 </form>
                 <div class="form-success" id="formSuccess">
                     <div class="form-success-icon">✓</div>
-                    <h3 data-en="Thank you for reaching out" data-nl="Bedankt voor je bericht">Thank you for reaching out</h3>
-                    <p data-en="We've received your message and will get back to you within one business day." data-nl="We hebben je bericht ontvangen en reageren binnen één werkdag.">We've received your message and will get back to you within one business day.</p>
+                    <h3 data-en="Your email is ready to send" data-nl="Je e-mail staat klaar">Your email is ready to send</h3>
+                    <p data-en="Send the email in your mail app to contact KM.dev." data-nl="Verstuur het bericht in je mailapp om contact op te nemen met KM.dev.">Send the email in your mail app to contact KM.dev.</p>
                 </div>
             </div>
         </div>
@@ -532,7 +532,7 @@
             <div class="footer-col">
                 <h4 data-en="Get in touch" data-nl="Neem contact op">Get in touch</h4>
                 <ul>
-                    <li><a href="mailto:kkain25@gmail.com">kkain25@gmail.com</a></li>
+                    <li><a href="mailto:km.devsupport@gmail.com">km.devsupport@gmail.com</a></li>
                     <li><a href="https://www.linkedin.com/in/kain-mckancy/" target="_blank" rel="noopener">LinkedIn</a></li>
                     <li><a href="#" data-en="Amsterdam, Netherlands" data-nl="Amsterdam, Nederland">Amsterdam, Netherlands</a></li>
                 </ul>
@@ -723,14 +723,19 @@
         const name = document.getElementById('calName').value.trim();
         const email = document.getElementById('calEmail').value.trim();
         const bookingError = document.getElementById('bookingError');
-        if (!name || !email || !selectedDate || !selectedTime){
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !selectedDate || !selectedTime){
             bookingError.textContent = calendarStrings[curLang()].fillIn;
             bookingError.classList.add('active');
             return;
         }
         bookingError.classList.remove('active');
         document.getElementById('successDate').textContent = `${dayNames()[selectedDate.getDay() === 0 ? 6 : selectedDate.getDay()-1]} ${selectedDate.getDate()} ${monthNames()[selectedDate.getMonth()]}`;
-        document.getElementById('successTime').textContent = `${selectedTime} · ${calendarStrings[curLang()].willEmail} ${email}`;
+        document.getElementById('successTime').textContent = `${selectedTime} · Europe/Amsterdam`;
+        const requestedDate = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth()+1).padStart(2,'0')}-${String(selectedDate.getDate()).padStart(2,'0')}`;
+        const details = (document.getElementById('calMessage') || document.getElementById('message'))?.value.trim() || '';
+        const subject = curLang() === 'nl' ? 'Gespreksaanvraag KM-DEV' : 'KM-DEV project call request';
+        const body = `Name / Naam: ${name}\nEmail: ${email}\nPreferred time / Voorkeur: ${requestedDate} ${selectedTime} (Europe/Amsterdam)\n\n${details}`;
+        window.location.href = 'mailto:km.devsupport@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
         document.querySelector('.calendar-view-selector').style.display = 'none';
         document.getElementById('selectedTimeDisplay').style.display = 'none';
         document.getElementById('bookingForm').classList.remove('active');
@@ -758,8 +763,9 @@
         const email = document.getElementById('email').value;
         const subject = document.getElementById('subject').value;
         const message = document.getElementById('message').value;
-        console.log('Form submitted:', { name, email, subject, message });
-        this.style.display = 'none';
+        const body = 'Name / Naam: '+name+'\nEmail: '+email+'\n\n'+message;
+        window.location.href = 'mailto:km.devsupport@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+        
         document.getElementById('formSuccess').classList.add('active');
     });
 
