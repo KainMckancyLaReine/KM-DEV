@@ -386,6 +386,112 @@
 </style>
 <link rel="stylesheet" href="km-motion.css">
 <link rel="stylesheet" href="km-art-menu.css?v=1">
+<style id="km-pricing-art">
+/* Pricing: an editorial, ink-and-lime treatment, scoped to this page. */
+body{background:#fff}
+.pricing-intro{padding:145px 0 64px;text-align:left;}
+.pricing-intro>.container{display:grid;grid-template-columns: minmax(0,1.65fr) minmax(0,.65fr);align-items:center;gap:clamp(24px,6vw,90px)}
+.pricing-intro .eyebrow-badge{border:2px solid #111;background:#c6ff4a;box-shadow:3px 3px #111;margin-bottom:24px;transform:rotate(-3deg)}
+.pricing-intro .eyebrow-badge .dot{background:#111}
+.pricing-intro h1{font-size:clamp(48px,7vw,100px);font-weight:700;line-height:.98;letter-spacing:-.075em;margin-bottom:30px}
+.pricing-intro h1 .muted{display:inline;color:#111;position:relative;background:linear-gradient(transparent 72%,#c6ff4a 72%,#c6ff4a 91%,transparent 91%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pricing-intro p{font-size:clamp(16px,1.6vw,20px);color:#4b4b46;margin:0;max-width:620px;line-height:1.55}
+.price-art{display:grid;place-items:center;position:relative;min-width:0;isolation:isolate;}
+.price-art::before{content:"";position:absolute;inset:8% 0 4% 4%;background:#c6ff4a;border:2px solid #111;border-radius:49% 47% 42% 52%;transform:rotate(-10deg);z-index:-1}
+.price-art img{width:100%;max-width:310px;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;transform:rotate(6deg)}
+.price-art::after{content:"";position:absolute;width:34%;height:13%;border-top:5px solid #111;border-radius:50%;right:0;bottom:2%;transform:rotate(-23deg)}
+.tiers{padding:20px 0 100px}
+.tier-grid{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tier-card{min-width:0;border:2px solid #111;border-radius:24px 24px 20px 20px;padding:27px 24px 25px;box-shadow:5px 6px 0 #111;transition:box-shadow .25s ease;transform:none}
+.tier-card:hover{transform:none;box-shadow:5px 9px 0 #111}
+.tier-card.featured{background:#111;color:#fff;box-shadow:5px 6px 0 #c6ff4a}
+.tier-card.featured:hover{box-shadow:5px 9px 0 #c6ff4a}
+.tier-featured-badge{top:-13px;left:auto;right:13px;transform:rotate(3deg);border:2px solid #111;text-transform:none;font-size:12px}
+.tier-art{height:65px;width:94px;position:relative;margin:0 0 20px;flex-shrink:0;isolation:isolate;}
+.tier-art .art-shape{position:absolute;display:block;border:2.5px solid #111;background:#fff}
+.tier-art.web .art-shape:first-child{width:76px;height:53px;left:8px;top:3px;border-radius:8px;transform:rotate(-7deg);box-shadow:4px 4px #c6ff4a}
+.tier-art.web .art-shape:first-child::before{content:"";display:block;height:11px;border-bottom:2px solid #111;background:#c6ff4a;border-radius:5px 5px 0 0}
+.tier-art.web .art-shape:first-child::after{content:"";position:absolute;left:8px;top:24px;width:38px;height:14px;border-top:3px solid #111;border-bottom:3px solid #111}
+.tier-art.web .art-shape:last-child{width:25px;height:43px;right:0;bottom:0;border-radius:7px;transform:rotate(8deg);background:#c6ff4a}
+.tier-art.brand .art-shape:first-child{width:60px;height:57px;left:4px;top:3px;background:#fff;border-radius:8px;transform:rotate(-12deg)}
+.tier-art.brand .art-shape:last-child{width:57px;height:56px;left:27px;top:6px;border-radius:8px;background:#c6ff4a;transform:rotate(13deg)}
+.tier-art.brand .art-shape:last-child::after{content:"Aa";position:absolute;inset:0;display:grid;place-items:center;font:700 29px 'Space Grotesk',sans-serif;color:#111;letter-spacing:-3px}
+.tier-art.app .art-shape:first-child{width:80px;height:54px;left:3px;top:6px;border-radius:9px;transform:rotate(-5deg);background:repeating-linear-gradient(0deg,transparent 0 12px,#ddd 12px 13px),repeating-linear-gradient(90deg,white 0 12px,#ddd 12px 13px)}
+.tier-art.app .art-shape:last-child{width:31px;height:31px;right:0;top:24px;border-radius:8px;background:#c6ff4a;transform:rotate(12deg)}
+.tier-art.app .art-shape:last-child::after{content:"";position:absolute;inset:7px;border:2px solid #111;transform:rotate(45deg)}
+.tier-name,.tier-card.featured .tier-name{font-family:'Space Grotesk',sans-serif;font-size:23px;letter-spacing:-.04em;text-transform:none;color:inherit;margin:0 0 8px;line-height:1.1}
+.tier-price{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.15;min-height:77px;margin-bottom:16px;letter-spacing:-.06em}
+.tier-price .tier-amount,.tier-card.featured .tier-price .tier-amount{font:700 clamp(32px,3.8vw,48px)/1.1 'Space Grotesk',sans-serif;color:#111;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.tier-card.featured .tier-price .tier-amount{color:#c6ff4a}
+.tier-price .tier-range{font-size:clamp(24px,2.6vw,37px);letter-spacing:-.06em;white-space:nowrap}
+.tier-price .tier-unit{color:#575751;font:500 13px 'Inter',sans-serif;letter-spacing:0}
+.tier-card.featured .tier-price .tier-unit{color:#ddd}
+.tier-desc{color:#494944;line-height:1.55;min-height:76px;margin:0 0 19px}
+.tier-card.featured .tier-desc{color:#ddd}
+.tier-features{padding-top:19px;border-top:1px solid #ddd;gap:12px;margin-bottom:24px}
+.tier-card.featured .tier-features{border-color:#444}
+.tier-features li{font-size:14px;line-height:1.5}
+.tier-features svg{color:#182500;background:#c6ff4a;border-radius:50%;padding:2px}
+.tier-card.featured .tier-features svg{color:#111}
+.tier-card .btn-primary,.tier-card .btn-secondary{border:2px solid #111;border-radius:12px;min-height:53px;text-align:center;display:flex;justify-content:center;align-items:center;padding:12px;font-size:14px;line-height:1.4}
+.tier-card.featured .btn-primary{background:#c6ff4a;color:#111;border-color:#c6ff4a}
+.tier-card.featured .btn-primary .chev{background:#111;color:#c6ff4a}
+.tier-card.featured .btn-primary:hover{background:#fff;border-color:#fff}
+.tier-card .btn-secondary:hover{background:#c6ff4a;color:#111}
+.compare{padding:55px 0 100px;background:#f4f3ef;border-top:2px solid #111;border-bottom:2px solid #111}
+.compare .section-head,.faq .section-head{margin-bottom:28px}
+.compare .two-tone,.faq .two-tone{font-size:clamp(34px,5vw,62px);letter-spacing:-.06em;font-weight:700}
+.compare .two-tone .muted,.faq .two-tone .muted{color:#111}
+.compare .two-tone .strong,.faq .two-tone .muted{background:linear-gradient(transparent 70%,#c6ff4a 70%,#c6ff4a 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.compare .section-sub{color:#4c4c48;max-width:620px}
+.compare-wrap{margin:0;padding:0;max-width:100%;overflow-x:auto;border:2px solid #111;border-radius:18px;box-shadow:5px 6px #111;background:#fff;scrollbar-color:#111 #e5e5e5;}
+.compare-wrap:focus-visible{outline:3px solid #466a00;outline-offset:4px}
+.compare-table{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;table-layout:fixed;border-radius:0;overflow:visible;box-shadow:none}
+.compare-table th,.compare-table td{padding:15px 12px;font-size:13px;line-height:1.45;border-bottom:1px solid #dcdcd7;border-right:1px solid #e8e8e4;vertical-align:middle;overflow-wrap:break-word}
+.compare-table th:first-child,.compare-table td:first-child{position:sticky;left:0;z-index:2;width:34%;text-align:left;background:#fff;box-shadow:1px 0 #d5d5cf}
+.compare-table thead th{background:#111;color:#fff;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.compare-table thead th:first-child{z-index:3;background:#111;box-shadow:1px 0 #444;color:#fff}
+.compare-table thead th:nth-child(3){background:#c6ff4a;color:#111}
+.compare-table tbody td:nth-child(3){background:#f1ffd3}
+.compare-table tbody tr:nth-child(even) td:not(:nth-child(3)),.compare-table tbody tr:nth-child(even) th{background:#f8f8f5}
+.compare-table tbody tr:last-child>*{border-bottom:0}
+.compare-table .table-price>*{font-weight:700;font-family:'Space Grotesk',sans-serif;font-size:15px}
+.compare-table .yes{color:#203600;vertical-align:middle;box-sizing:content-box;background:#c6ff4a;border-radius:50%;padding:4px}
+.compare-table .dash{color:#686863;font-weight:600}
+.compare-scroll-hint{margin-bottom:9px;color:#444;font-size:12px;letter-spacing:0}
+.price-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.faq{padding:88px 0 84px}
+.faq>.container{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:44px;align-items:start}
+.faq-list{max-width:none;border-top:2px solid #111}
+.faq-item{border-bottom:2px solid #111}
+.faq-question{padding:20px 2px;font-size:clamp(16px,1.7vw,20px);line-height:1.35}
+.faq-icon{border:2px solid #111;background:white;width:34px;height:34px}
+.faq-item.open .faq-icon{background:#c6ff4a}
+.faq-answer-inner{color:#444;max-width:none;padding:0 2px 22px}
+.cta-band{border:2px solid #111;background:#c6ff4a;color:#111;box-shadow:6px 7px #111;border-radius:30px;padding:70px 32px;margin-bottom:85px}
+.cta-band .cta-bolt{opacity:.13;fill:#111;transform:rotate(-12deg)}
+.cta-band .cta-bolt path{fill:#111}
+.cta-band .eyebrow-badge{display:none}
+.cta-band h2{font-size:clamp(34px,5.5vw,64px);font-weight:700;letter-spacing:-.06em;line-height:1.05}
+.cta-band p{color:#313c1e}
+.cta-band .btn-primary{background:#111;color:#fff;border-color:#111}
+.cta-band .btn-primary .chev{background:#c6ff4a;color:#111}
+.cta-band .btn-primary:hover{color:#111;background:#fff;border-color:#111}
+.cta-band .btn-secondary{color:#111;border-color:#111}
+.cta-band .btn-secondary:hover{background:#111;color:#fff}
+.pricing-intro a:focus-visible,.tiers a:focus-visible,.faq button:focus-visible,.cta-band a:focus-visible{outline:3px solid #6a9100;outline-offset:4px}
+@media(max-width:1000px){.tier-grid{gap:16px}.tier-card{padding:24px 16px}.tier-price .tier-range{font-size:clamp(24px,2.8vw,30px)}}
+@media(max-width:860px){.pricing-intro{padding:130px 0 36px}.tier-grid{grid-template-columns:1fr;max-width:620px;gap:25px}.tier-card{padding:25px}.tier-price .tier-amount,.tier-card.featured .tier-price .tier-amount{font-size:46px}.tier-price .tier-range{font-size:36px}.tier-price,.tier-desc{min-height:0}.tier-art{margin-bottom:13px}.tiers{padding-bottom:66px}.compare-scroll-hint{display:block}.faq>.container{grid-template-columns:1fr;gap:8px}.compare{padding:48px 0 60px}.faq{padding:58px 0}}
+@media(max-width:600px){.pricing-intro>.container{grid-template-columns:minmax(0,1fr);gap:20px}.pricing-intro h1{font-size:clamp(42px,11vw,63px);margin-bottom:18px}.price-art{width:126px;margin-left:auto;margin-top:-3px;margin-right:8px}.pricing-intro .eyebrow-badge{margin-bottom:19px}.compare-table{min-width:620px}.compare-table th:first-child,.compare-table td:first-child{width:150px}.compare-table th,.compare-table td{padding:12px 9px;font-size:12.5px}.compare-table .table-price>*{font-size:13px}.compare-table thead th{font-size:14px}.tier-price .tier-range{font-size:clamp(25px,8vw,36px)}.tier-card .tier-price .tier-amount:not(.tier-range){font-size:42px}.cta-band{padding:48px 19px;margin-bottom:66px}.cta-band-buttons a{width:100%;justify-content:center}.faq-question{padding:16px 2px}}
+@media(prefers-reduced-motion:reduce){.pricing-intro,.tiers,.compare,.faq,.cta-band{scroll-behavior:auto}.tier-card,.faq-icon,.faq-answer{transition:none!important}}
+.tier-card.featured .tier-featured-badge{position:absolute;overflow:visible}
+.tier-card.featured .tier-featured-badge::after{animation:none}
+.tier-card:hover .tier-price{transform:none}
+.tier-card.km-edge::after{background:#c6ff4a}
+.faq-item.open:hover .faq-icon{transform:rotate(45deg);color:#111}
+.cta-band .km-cta-fx{opacity:.18}
+@media(min-width:861px) and (max-width:1000px){.tier-price .tier-range{font-size:clamp(23px,2.7vw,30px)}}
+</style>
 </head>
 <body data-km-brand-preload>
 <div class="km-brand-preload" role="status" aria-label="KM.dev loading">
@@ -494,19 +600,20 @@
 </div>
 
 <section class="pricing-intro reveal visible">
-    <div class="container">
+    <div class="container"><div class="price-intro-copy">
         <div class="eyebrow-badge"><span class="dot"></span> <span data-en="Pricing" data-nl="Prijzen">Pricing</span></div>
         <h1 data-en-html="One system. <span class=&quot;muted&quot;>One fixed price.</span>" data-nl-html="Eén systeem. <span class=&quot;muted&quot;>Eén vaste prijs.</span>">One system. <span class="muted">One fixed price.</span></h1>
-        <p data-en="No hourly billing, no scope creep, no surprise invoices. Pick the package that matches where your business is right now — every one of them ships a complete, working brand system." data-nl="Geen uurtarief, geen scope creep, geen verrassingsfacturen. Kies het pakket dat past bij waar jouw bedrijf nu staat — elk pakket levert een compleet, werkend brand system.">No hourly billing, no scope creep, no surprise invoices. Pick the package that matches where your business is right now — every one of them ships a complete, working brand system.</p>
-    </div>
+        <p data-en="No hourly billing, no scope creep, no surprise invoices. Pick the package that matches where your business is right now — from a website to a complete digital platform." data-nl="Geen uurtarief, geen scope creep, geen verrassingsfacturen. Kies het pakket dat past bij waar jouw bedrijf nu staat — van een website tot een compleet digitaal platform.">No hourly billing, no scope creep, no surprise invoices. Pick the package that matches where your business is right now — from a website to a complete digital platform.</p>
+    </div><div class="price-art" aria-hidden="true"><img src="assets/km-dev-brush-logo.png" alt="" width="310" height="310"></div></div>
 </section>
 
 <section class="tiers">
     <div class="container">
         <div class="tier-grid">
             <div class="tier-card">
+                <div class="tier-art web" aria-hidden="true"><span class="art-shape"></span><span class="art-shape"></span></div>
                 <div class="tier-name" data-en="Standard" data-nl="Standaard">Standard</div>
-                <div class="tier-price">€8,000 <span data-en="/ project" data-nl="/ project">/ project</span></div>
+                <div class="tier-price"><span class="tier-amount" data-en="€8,000" data-nl="€8.000">€8,000</span><span class="tier-unit" data-en="/ project" data-nl="/ project">/ project</span></div>
                 <p class="tier-desc" data-en="For founders who already have a brand direction and need a website that actually converts." data-nl="Voor founders die al een merkrichting hebben en een website nodig hebben die daadwerkelijk converteert.">For founders who already have a brand direction and need a website that actually converts.</p>
                 <ul class="tier-features">
                     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="Website design &amp; development (up to 6 pages)" data-nl="Websiteontwerp &amp; ontwikkeling (tot 6 pagina's)">Website design &amp; development (up to 6 pages)</span></li>
@@ -519,9 +626,10 @@
                 <a href="#" class="btn-secondary schedule-trigger" data-en="Book a discovery call" data-nl="Plan een kennismakingsgesprek">Book a discovery call</a>
             </div>
             <div class="tier-card featured">
-                <div class="tier-featured-badge" data-en="Most popular" data-nl="Meest populair">Most popular</div>
+                <div class="tier-featured-badge" data-en="Full brand system" data-nl="Compleet brand system">Full brand system</div>
+                <div class="tier-art brand" aria-hidden="true"><span class="art-shape"></span><span class="art-shape"></span></div>
                 <div class="tier-name" data-en="Premium" data-nl="Premium">Premium</div>
-                <div class="tier-price">€12,000 <span data-en="/ project" data-nl="/ project">/ project</span></div>
+                <div class="tier-price"><span class="tier-amount" data-en="€12,000" data-nl="€12.000">€12,000</span><span class="tier-unit" data-en="/ project" data-nl="/ project">/ project</span></div>
                 <p class="tier-desc" data-en="The full brand system: strategy, identity and website designed together, from a single team." data-nl="Het volledige brand system: strategie, identiteit en website samen ontworpen, door één team.">The full brand system: strategy, identity and website designed together, from a single team.</p>
                 <ul class="tier-features">
                     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="Everything in Standard" data-nl="Alles uit Standard">Everything in Standard</span></li>
@@ -534,8 +642,9 @@
                 <a href="#" class="btn-primary schedule-trigger"><span data-en="Book a discovery call" data-nl="Plan een kennismakingsgesprek">Book a discovery call</span> <span class="chev">→</span></a>
             </div>
             <div class="tier-card">
+                <div class="tier-art app" aria-hidden="true"><span class="art-shape"></span><span class="art-shape"></span></div>
                 <div class="tier-name" data-en="Enterprise" data-nl="Enterprise">Enterprise</div>
-                <div class="tier-price"><span class="price-loop" data-min="25000" data-max="45000">€25,000</span> <span data-en="/ project" data-nl="/ project">/ project</span></div>
+                <div class="tier-price"><span class="tier-amount tier-range" data-en="€25,000–€45,000" data-nl="€25.000–€45.000">€25,000–€45,000</span><span class="tier-unit" data-en="/ project" data-nl="/ project">/ project</span></div>
                 <p class="tier-desc" data-en="For custom web applications and platforms that go well beyond a marketing site." data-nl="Voor maatwerk webapplicaties en platformen die veel verder gaan dan een marketingsite.">For custom web applications and platforms that go well beyond a marketing site.</p>
                 <ul class="tier-features">
                     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span data-en="Everything in Premium" data-nl="Alles uit Premium">Everything in Premium</span></li>
@@ -558,76 +667,77 @@
             <p class="section-sub" data-en="A closer look at exactly what ships with each package, side by side." data-nl="Een nadere blik op precies wat elk pakket bevat, naast elkaar.">A closer look at exactly what ships with each package, side by side.</p>
         </div>
         <div class="compare-scroll-hint mono" data-en="Swipe to see all columns →" data-nl="Swipe om alle kolommen te zien →">Swipe to see all columns →</div>
-        <div class="compare-wrap">
+        <div class="compare-wrap" role="region" aria-label="Package comparison / Pakketvergelijking" tabindex="0">
             <table class="compare-table">
                 <thead>
                     <tr>
-                        <th data-en="Feature" data-nl="Kenmerk">Feature</th>
-                        <th data-en="Standard" data-nl="Standaard">Standard</th>
-                        <th data-en="Premium" data-nl="Premium">Premium</th>
-                        <th data-en="Enterprise" data-nl="Enterprise">Enterprise</th>
+                        <th scope="col" data-en="Feature" data-nl="Kenmerk">Feature</th>
+                        <th scope="col" data-en="Standard" data-nl="Standaard">Standard</th>
+                        <th scope="col" data-en="Premium" data-nl="Premium">Premium</th>
+                        <th scope="col" data-en="Enterprise" data-nl="Enterprise">Enterprise</th>
                     </tr>
                 </thead>
                 <tbody>
+<tr class="table-price"><th scope="row" data-en="Project price" data-nl="Projectprijs">Project price</th><td data-en="€8,000" data-nl="€8.000">€8,000</td><td data-en="€12,000" data-nl="€12.000">€12,000</td><td data-en="€25,000–€45,000" data-nl="€25.000–€45.000">€25,000–€45,000</td></tr>
                     <tr>
-                        <td data-en="Website design &amp; development" data-nl="Websiteontwerp &amp; ontwikkeling">Website design &amp; development</td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
+                        <th scope="row" data-en="Website design &amp; development" data-nl="Websiteontwerp &amp; ontwikkeling">Website design &amp; development</th>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
                     </tr>
                     <tr>
-                        <td data-en="Number of pages" data-nl="Aantal pagina's">Number of pages</td>
+                        <th scope="row" data-en="Number of pages" data-nl="Aantal pagina's">Number of pages</th>
                         <td data-en="Up to 6" data-nl="Tot 6">Up to 6</td>
                         <td data-en="Up to 10" data-nl="Tot 10">Up to 10</td>
                         <td data-en="Unlimited" data-nl="Onbeperkt">Unlimited</td>
                     </tr>
-                    <tr>
-                        <td data-en="Full brand identity" data-nl="Volledige merkidentiteit">Full brand identity</td>
-                        <td><span class="dash">—</span></td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
+                    <tr><th scope="row" data-en="Mobile-responsive build" data-nl="Mobielvriendelijk ontwerp">Mobile-responsive build</th><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td></tr><tr><th scope="row" data-en="Copywriting" data-nl="Copywriting">Copywriting</th><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td></tr><tr><th scope="row" data-en="Basic on-page SEO" data-nl="Basis on-page SEO">Basic on-page SEO</th><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td></tr><tr>
+                        <th scope="row" data-en="Full brand identity" data-nl="Volledige merkidentiteit">Full brand identity</th>
+                        <td><span class="dash" aria-hidden="true">—</span><span class="price-sr-only" data-en="Not included" data-nl="Niet inbegrepen">Not included</span></td>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
                     </tr>
                     <tr>
-                        <td data-en="Brand guidelines document" data-nl="Brand guidelines document">Brand guidelines document</td>
-                        <td><span class="dash">—</span></td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
+                        <th scope="row" data-en="Brand guidelines document" data-nl="Brand guidelines document">Brand guidelines document</th>
+                        <td><span class="dash" aria-hidden="true">—</span><span class="price-sr-only" data-en="Not included" data-nl="Niet inbegrepen">Not included</span></td>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
+                    </tr>
+                    <tr><th scope="row" data-en="Social media brand assets" data-nl="Social media merkassets">Social media brand assets</th><td><span class="dash" aria-hidden="true">—</span><span class="price-sr-only" data-en="Not included" data-nl="Niet inbegrepen">Not included</span></td><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td></tr><tr>
+                        <th scope="row" data-en="Custom web application" data-nl="Maatwerk webapplicatie">Custom web application</th>
+                        <td><span class="dash" aria-hidden="true">—</span><span class="price-sr-only" data-en="Not included" data-nl="Niet inbegrepen">Not included</span></td>
+                        <td><span class="dash" aria-hidden="true">—</span><span class="price-sr-only" data-en="Not included" data-nl="Niet inbegrepen">Not included</span></td>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
                     </tr>
                     <tr>
-                        <td data-en="Custom web application" data-nl="Maatwerk webapplicatie">Custom web application</td>
-                        <td><span class="dash">—</span></td>
-                        <td><span class="dash">—</span></td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
+                        <th scope="row" data-en="Database &amp; backend architecture" data-nl="Database- &amp; backend-architectuur">Database &amp; backend architecture</th>
+                        <td><span class="dash" aria-hidden="true">—</span><span class="price-sr-only" data-en="Not included" data-nl="Niet inbegrepen">Not included</span></td>
+                        <td><span class="dash" aria-hidden="true">—</span><span class="price-sr-only" data-en="Not included" data-nl="Niet inbegrepen">Not included</span></td>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
                     </tr>
-                    <tr>
-                        <td data-en="Database &amp; backend architecture" data-nl="Database- &amp; backend-architectuur">Database &amp; backend architecture</td>
-                        <td><span class="dash">—</span></td>
-                        <td><span class="dash">—</span></td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
-                    </tr>
-                    <tr>
-                        <td data-en="Revision rounds" data-nl="Revisierondes">Revision rounds</td>
+                    <tr><th scope="row" data-en="Third-party integrations &amp; API work" data-nl="Integraties met derden &amp; API-werk">Third-party integrations &amp; API work</th><td><span class="dash" aria-hidden="true">—</span><span class="price-sr-only" data-en="Not included" data-nl="Niet inbegrepen">Not included</span></td><td><span class="dash" aria-hidden="true">—</span><span class="price-sr-only" data-en="Not included" data-nl="Niet inbegrepen">Not included</span></td><td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td></tr><tr>
+                        <th scope="row" data-en="Revision rounds" data-nl="Revisierondes">Revision rounds</th>
                         <td>3</td>
                         <td>4</td>
                         <td data-en="Unlimited during build" data-nl="Onbeperkt tijdens de bouw">Unlimited during build</td>
                     </tr>
                     <tr>
-                        <td data-en="Post-launch support" data-nl="Support na lancering">Post-launch support</td>
+                        <th scope="row" data-en="Post-launch support" data-nl="Support na lancering">Post-launch support</th>
                         <td data-en="30 days" data-nl="30 dagen">30 days</td>
                         <td data-en="90 days" data-nl="90 dagen">90 days</td>
                         <td data-en="6 months" data-nl="6 maanden">6 months</td>
                     </tr>
                     <tr>
-                        <td data-en="Dedicated project lead" data-nl="Toegewijde projectleider">Dedicated project lead</td>
-                        <td><span class="dash">—</span></td>
-                        <td><span class="dash">—</span></td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
+                        <th scope="row" data-en="Dedicated project lead" data-nl="Toegewijde projectleider">Dedicated project lead</th>
+                        <td><span class="dash" aria-hidden="true">—</span><span class="price-sr-only" data-en="Not included" data-nl="Niet inbegrepen">Not included</span></td>
+                        <td><span class="dash" aria-hidden="true">—</span><span class="price-sr-only" data-en="Not included" data-nl="Niet inbegrepen">Not included</span></td>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
                     </tr>
                     <tr>
-                        <td data-en="Ongoing collaboration option" data-nl="Optie voor doorlopende samenwerking">Ongoing collaboration option</td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
-                        <td><svg class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></td>
+                        <th scope="row" data-en="Ongoing collaboration option" data-nl="Optie voor doorlopende samenwerking">Ongoing collaboration option</th>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
+                        <td><svg aria-hidden="true" class="yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="price-sr-only" data-en="Included" data-nl="Inbegrepen">Included</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -643,7 +753,7 @@
         <div class="faq-list">
             <div class="faq-item">
                 <button class="faq-question"><span data-en="Is the price really fixed, no hidden costs?" data-nl="Is de prijs echt vast, zonder verborgen kosten?">Is the price really fixed, no hidden costs?</span><span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-                <div class="faq-answer"><div class="faq-answer-inner" data-en="Yes. The price you see on this page is the price you pay for that scope. If you ask for something clearly outside the package during the project, we'll quote that separately before starting it — you decide, we never bill for surprises." data-nl="Ja. De prijs die je op deze pagina ziet, is de prijs die je betaalt voor die scope. Als je tijdens het project om iets vraagt dat duidelijk buiten het pakket valt, brengen we dat apart in rekening voordat we ermee beginnen — jij beslist, we factureren nooit verrassingen.">Yes. The price you see on this page is the price you pay for that scope. If you ask for something clearly outside the package during the project, we'll quote that separately before starting it — you decide, we never bill for surprises.</div></div>
+                <div class="faq-answer"><div class="faq-answer-inner" data-en="Standard and Premium have a fixed price for the stated scope. For Enterprise, the final fixed price is agreed within the range based on scope. If you ask for something clearly outside the package during the project, we'll quote that separately before starting it — you decide, we never bill for surprises." data-nl="Standaard en Premium hebben een vaste prijs voor de aangegeven scope. Bij Enterprise spreken we de uiteindelijke vaste prijs binnen de bandbreedte af op basis van de scope. Als je tijdens het project om iets vraagt dat duidelijk buiten het pakket valt, brengen we dat apart in rekening voordat we ermee beginnen — jij beslist, we factureren nooit verrassingen.">Standard and Premium have a fixed price for the stated scope. For Enterprise, the final fixed price is agreed within the range based on scope. If you ask for something clearly outside the package during the project, we'll quote that separately before starting it — you decide, we never bill for surprises.</div></div>
             </div>
             <div class="faq-item">
                 <button class="faq-question"><span data-en="How long does a typical project take?" data-nl="Hoe lang duurt een gemiddeld project?">How long does a typical project take?</span><span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
@@ -675,7 +785,7 @@
         <div class="cta-band-inner">
             <div class="eyebrow-badge"><span class="dot"></span> <span data-en="Discuss your project" data-nl="Bespreek je project">Discuss your project</span></div>
             <h2 data-en="Not sure which package fits?" data-nl="Niet zeker welk pakket past?">Not sure which package fits?</h2>
-            <p data-en="Book a 25-minute call and we'll tell you exactly which tier makes sense for where your business is right now — no pressure, no sales script." data-nl="Plan een gesprek van 25 minuten en we vertellen je precies welk pakket past bij waar jouw bedrijf nu staat — geen druk, geen verkooppraatje.">Book a 25-minute call and we'll tell you exactly which tier makes sense for where your business is right now — no pressure, no sales script.</p>
+            <p data-en="Book a discovery call and we'll tell you exactly which tier makes sense for where your business is right now — no pressure, no sales script." data-nl="Plan een kennismakingsgesprek en we vertellen je precies welk pakket past bij waar jouw bedrijf nu staat — geen druk, geen verkooppraatje.">Book a discovery call and we'll tell you exactly which tier makes sense for where your business is right now — no pressure, no sales script.</p>
             <div class="cta-band-buttons">
                 <a href="#" class="btn-primary schedule-trigger"><span data-en="Plan a call" data-nl="Plan een gesprek">Plan a call</span> <span class="chev">→</span></a>
                 <a href="index.html#projects" class="btn-secondary" data-en="View our work" data-nl="Bekijk ons werk">View our work</a>
@@ -929,112 +1039,52 @@
         if (calendarModal.classList.contains('active')) generateCalendar();
     });
 
-    // ---------- Looping price counter (Enterprise: €25k → €45k, holds at peak) ----------
-    document.querySelectorAll('.price-loop').forEach(el => {
-        const min = parseInt(el.dataset.min, 10);
-        const max = parseInt(el.dataset.max, 10);
-        const countDuration = 3500; // ms to count from min to max
-        const holdDuration = 2200;  // ms to hold at max before looping
-        const total = countDuration + holdDuration;
-        let start = null;
-        function frame(ts){
-            if (start === null) start = ts;
-            const elapsed = (ts - start) % total;
-            let value;
-            if (elapsed < countDuration){
-                const progress = elapsed / countDuration;
-                value = Math.round(min + (max - min) * progress);
-            } else {
-                value = max;
-            }
-            el.textContent = '€' + value.toLocaleString('en-US');
-            requestAnimationFrame(frame);
+    // Pricing stays still; only the brand illustrations move.
+    document.querySelectorAll('.faq-question').forEach((btn, i) => {
+        const item = btn.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        answer.id = 'pricing-answer-' + i;
+        btn.setAttribute('aria-controls', answer.id);
+        btn.setAttribute('aria-expanded', 'false');
+        answer.setAttribute('aria-hidden', 'true');
+        btn.addEventListener('click', () => {
+            const open = !item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(other => {
+                const active = other === item && open;
+                other.classList.toggle('open', active);
+                other.querySelector('.faq-question').setAttribute('aria-expanded', String(active));
+                const panel = other.querySelector('.faq-answer');
+                panel.setAttribute('aria-hidden', String(!active));
+                panel.style.maxHeight = active ? panel.scrollHeight + 'px' : '0px';
+            });
+        });
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(() => {
+                if (item.classList.contains('open')) answer.style.maxHeight = answer.scrollHeight + 'px';
+            }).observe(answer.firstElementChild);
         }
-        requestAnimationFrame(frame);
     });
-
-    // ---------- FAQ accordion ----------
-    document.querySelectorAll('.faq-question').forEach(btn => {
-        btn.addEventListener('click', function(){
-            const item = this.closest('.faq-item');
-            const answer = item.querySelector('.faq-answer');
-            const isOpen = item.classList.contains('open');
-            document.querySelectorAll('.faq-item.open').forEach(openItem => {
-                if (openItem !== item){
-                    openItem.classList.remove('open');
-                    openItem.querySelector('.faq-answer').style.maxHeight = null;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window && window.gsap && window.gsap.version) {
+        const artObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                artObserver.unobserve(el);
+                if (el.classList.contains('price-art')) {
+                    gsap.fromTo(el.querySelector('img'), {rotation:-14, scale:.82}, {rotation:6,scale:1,duration:.85,ease:'back.out(1.7)'});
+                } else if (el.classList.contains('tier-art')) {
+                    gsap.from(el.querySelectorAll('.art-shape'), {y:-11,scale:.82,duration:.65,stagger:.13,ease:'back.out(1.7)'});
+                } else if (el.classList.contains('compare-wrap')) {
+                    gsap.fromTo(el, {boxShadow:'0px 0px #111'}, {boxShadow:'5px 6px #111',duration:.6,ease:'power3.out'});
+                } else if (el.classList.contains('faq')) {
+                    gsap.from(el.querySelectorAll('.faq-icon'), {rotation:-80,scale:.75,stagger:.06,duration:.55,ease:'back.out(1.5)'});
+                } else {
+                    gsap.from(el.querySelector('.cta-bolt'), {rotation:-40,scale:.65,duration:.8,ease:'back.out(1.5)'});
                 }
             });
-            if (isOpen){
-                item.classList.remove('open');
-                answer.style.maxHeight = null;
-            } else {
-                item.classList.add('open');
-                answer.style.maxHeight = answer.scrollHeight + 'px';
-            }
-        });
-    });
-
-    // ---------- GSAP effects ----------
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.set('.pill-nav', { y: -40, opacity: 0 });
-    gsap.to('.pill-nav', { y: 0, opacity: 1, duration: .8, ease: 'power3.out', delay: .1 });
-
-    const introTl = gsap.timeline({ delay: .2, defaults: { ease: 'power3.out' } });
-    introTl
-        .from('.eyebrow-badge', { y: 20, opacity: 0, duration: .6 })
-        .from('.pricing-intro h1', { y: 30, opacity: 0, duration: .8 }, '-=.35')
-        .from('.pricing-intro p', { y: 20, opacity: 0, duration: .6 }, '-=.5')
-        .from('.tier-card', { y: 30, opacity: 0, duration: .7, stagger: .1 }, '-=.3');
-
-    function initScrollReveals(){
-        function revealSection(sectionSelector, itemsSelector){
-            document.querySelectorAll(sectionSelector).forEach(section => {
-                const items = section.querySelectorAll(itemsSelector);
-                if (!items.length) return;
-                gsap.from(items, {
-                    y: 28, opacity: 0, duration: .7, stagger: .08, ease: 'power2.out',
-                    scrollTrigger: { trigger: section, start: 'top 85%' }
-                });
-            });
-        }
-        revealSection('.compare', '.section-head > *, .compare-wrap');
-        revealSection('.faq', '.section-head > *, .faq-item');
-        revealSection('.footer', ':scope .footer-top > div, :scope .footer-top > .footer-col');
-
-        gsap.from('.cta-band-inner > *', {
-            y: 24, opacity: 0, duration: .7, stagger: .1, ease: 'power2.out',
-            scrollTrigger: { trigger: '.cta-band', start: 'top 88%' }
-        });
-
-        ScrollTrigger.refresh();
+        }, {threshold:.15});
+        document.querySelectorAll('.price-art,.tier-art,.compare-wrap,.faq,.cta-band').forEach(el => artObserver.observe(el));
     }
-    if (document.readyState === 'complete'){ initScrollReveals(); }
-    else { window.addEventListener('load', initScrollReveals); }
-    window.addEventListener('load', () => setTimeout(() => ScrollTrigger.refresh(), 500));
-
-    document.querySelectorAll('.btn-primary, .btn-secondary, .quick-btn').forEach(btn => {
-        const strength = 16;
-        btn.addEventListener('mousemove', (e) => {
-            const r = btn.getBoundingClientRect();
-            const x = (e.clientX - r.left - r.width / 2) / r.width;
-            const y = (e.clientY - r.top - r.height / 2) / r.height;
-            gsap.to(btn, { x: x * strength, y: y * strength, duration: .4, ease: 'power2.out' });
-        });
-        btn.addEventListener('mouseleave', () => gsap.to(btn, { x: 0, y: 0, duration: .6, ease: 'elastic.out(1,0.4)' }));
-    });
-
-    document.querySelectorAll('.tier-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - .5;
-            const y = (e.clientY - r.top) / r.height - .5;
-            gsap.to(card, { rotateY: x * 5, rotateX: -y * 5, transformPerspective: 900, duration: .5, ease: 'power2.out' });
-        });
-        card.addEventListener('mouseleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, duration: .6, ease: 'power3.out' }));
-    });
-
 
 </script>
 <script src="km-motion.js"></script>
