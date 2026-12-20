@@ -452,6 +452,11 @@
     .cover-offframe small{color:#ff994c;}
     .cover-fashion{background:linear-gradient(125deg,#191714,#5b4a38);}
     .cover-fashion small{color:#d6c3a6;}
+
+    .dashboard-thumb{background:#12151d;}
+    .dashboard-thumb img{object-fit:contain;object-position:center center;background:#12151d;opacity:1;}
+    .dashboard-thumb .project-badge{top:auto;bottom:9px;left:auto;right:9px;background:rgba(13,13,13,.85);font-size:10px;}
+    .project-card:hover .dashboard-thumb img{transform:none;}
 </style>
 <link rel="stylesheet" href="km-motion.css">
 </head>
@@ -613,9 +618,9 @@
 <section class="proof-strip reveal visible">
     <div class="container">
         <div class="proof-grid">
-            <div class="proof-item"><span class="proof-num">17</span><span class="proof-label" data-en="Selected projects" data-nl="Geselecteerde projecten">Selected projects</span></div>
+            <div class="proof-item"><span class="proof-num">16</span><span class="proof-label" data-en="Selected projects" data-nl="Geselecteerde projecten">Selected projects</span></div>
             <div class="proof-item"><span class="proof-num">5</span><span class="proof-label" data-en="Websites" data-nl="Websites">Websites</span></div>
-            <div class="proof-item"><span class="proof-num">7</span><span class="proof-label" data-en="Software &amp; apps" data-nl="Software &amp; apps">Software &amp; apps</span></div>
+            <div class="proof-item"><span class="proof-num">6</span><span class="proof-label" data-en="Software &amp; apps" data-nl="Software &amp; apps">Software &amp; apps</span></div>
             <div class="proof-item"><span class="proof-num">5</span><span class="proof-label" data-en="Concepts" data-nl="Concepten">Concepts</span></div>
         </div>
     </div>
@@ -695,7 +700,7 @@
                 <div class="folder-body">
                     <div class="folder-name-row">
                         <span class="folder-name" data-en="Software &amp; apps" data-nl="Software &amp; apps">Software &amp; apps</span>
-                        <span class="folder-count" data-en="7 projects" data-nl="7 projecten">7 projects</span>
+                        <span class="folder-count" data-en="6 projects" data-nl="6 projecten">6 projects</span>
                     </div>
                     <p class="folder-desc" data-en="AI, SaaS, full-stack platforms and application development." data-nl="AI, SaaS, full-stackplatformen en applicatieontwikkeling.">AI, SaaS, full-stack platforms and application development.</p>
                     <div class="folder-open"><span data-en="Open folder" data-nl="Open map">Open folder</span> <span>↗</span></div>
@@ -867,11 +872,11 @@
   </div>
   <div class="projects-grid folder-modal-grid">
 <a href="mailto:km.devsupport@gmail.com?subject=Kuipers%20Lead%20Intelligence%20demo" class="project-card" data-category="saas">
-  <div class="project-thumb">
+  <div class="project-thumb dashboard-thumb">
     <div class="browser-bar"><span class="b-dot red"></span><span class="b-dot yellow"></span><span class="b-dot green"></span><span class="browser-url">Kuipers Lead Intelligence</span></div>
     
-    <div class="project-cover cover-kuipers"><strong>Kuipers Lead Intelligence</strong><small>LEAD INTELLIGENCE / CRM</small></div>
-    <div class="project-badge" data-en="AI lead intelligence" data-nl="AI-leadintelligentie">AI lead intelligence</div>
+    <img src="assets/portfolio/kuipers-dashboard-preview.jpg" alt="Kuipers Lead Intelligence — dashboard preview with fictional example data" loading="lazy" decoding="async">
+    <div class="project-badge" data-en="Dashboard preview" data-nl="Dashboardpreview">Dashboard preview</div>
   </div>
   <div class="project-body">
     <div class="project-body-top"><span class="project-name">Kuipers Lead Intelligence</span><span class="project-view"><span data-en="Request demo" data-nl="Demo aanvragen">Request demo</span> <span>↗</span></span></div>
@@ -880,11 +885,11 @@
   </div>
 </a>
 <a href="mailto:km.devsupport@gmail.com?subject=WorkFlowDesk%20demo" class="project-card" data-category="saas">
-  <div class="project-thumb">
+  <div class="project-thumb dashboard-thumb">
     <div class="browser-bar"><span class="b-dot red"></span><span class="b-dot yellow"></span><span class="b-dot green"></span><span class="browser-url">WorkFlowDesk</span></div>
     
-    <div class="project-cover cover-workflow"><strong>WorkFlowDesk</strong><small>FIELD SERVICE / BUSINESS OS</small></div>
-    <div class="project-badge" data-en="Own SaaS product" data-nl="Eigen SaaS-product">Own SaaS product</div>
+    <img src="assets/portfolio/workflowdesk-dashboard.jpg" alt="WorkFlowDesk software dashboard with demo data" loading="lazy" decoding="async">
+    <div class="project-badge" data-en="Product demo" data-nl="Productdemo">Product demo</div>
   </div>
   <div class="project-body">
     <div class="project-body-top"><span class="project-name">WorkFlowDesk</span><span class="project-view"><span data-en="Request demo" data-nl="Demo aanvragen">Request demo</span> <span>↗</span></span></div>
@@ -918,19 +923,7 @@
     <div class="project-tags"><span class="stack-label" data-en="Tech stack" data-nl="Tech stack">Tech stack</span><div class="stack-pills"><span class="project-tag">React</span><span class="project-tag">TypeScript</span><span class="project-tag">Tailwind CSS</span><span class="project-tag">AWS Amplify</span><span class="project-tag">DynamoDB</span><span class="project-tag">OpenSearch</span><span class="project-tag">Lambda</span><span class="project-tag">Cognito</span></div></div>
   </div>
 </a>
-<a href="https://github.com/KainMckancyLaReine/StudyFlow" target="_blank" rel="noopener noreferrer" class="project-card" data-category="saas">
-  <div class="project-thumb thumb-broken" data-fallback-letter="S">
-    
-    <div class="browser-bar"><span class="b-dot red"></span><span class="b-dot yellow"></span><span class="b-dot green"></span><span class="browser-url">github.com/KainMckancyLaReine/StudyFlow</span></div>
-    <div class="project-badge" data-en="Full-stack portfolio project" data-nl="Full-stack portfolioproject">Full-stack portfolio project</div>
-    
-  </div>
-  <div class="project-body">
-    <div class="project-body-top"><span class="project-name">StudyFlow</span><span class="project-view"><span data-en="View source" data-nl="Bekijk broncode">View source</span> <span>↗</span></span></div>
-    <p class="project-desc" data-en="AI study platform with notes, PDFs, flashcards, quizzes and progress. React/TypeScript frontend and Express API with Prisma and server-side AI integration." data-nl="AI-studieplatform met notities, pdf’s, flashcards, quizzen en voortgang. React/TypeScript-frontend en Express-API met Prisma en server-side AI-integratie.">AI study platform with notes, PDFs, flashcards, quizzes and progress. React/TypeScript frontend and Express API with Prisma and server-side AI integration.</p>
-    <div class="project-tags"><span class="stack-label" data-en="Tech stack" data-nl="Tech stack">Tech stack</span><div class="stack-pills"><span class="project-tag">React</span><span class="project-tag">TypeScript</span><span class="project-tag">Express</span><span class="project-tag">Prisma</span><span class="project-tag">AI API</span></div></div>
-  </div>
-</a>
+
 <a href="https://kainmckancylareine.github.io/KM-DEV-course/" target="_blank" rel="noopener noreferrer" class="project-card" data-category="saas">
   <div class="project-thumb" data-fallback-letter="KA">
     
