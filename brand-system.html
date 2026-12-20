@@ -374,6 +374,136 @@
 </style>
 <link rel="stylesheet" href="km-motion.css">
 <link rel="stylesheet" href="km-art-menu.css?v=1">
+<style>
+/* Brand system: a living design notebook */
+body{background:#fff}
+.brand-hero{padding:clamp(125px,13vw,195px) 0 42px;text-align:left;background:#fff}
+.brand-hero-grid{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:40px}
+.brand-hero .brand-kicker{font:700 13px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.13em;color:#0d0d0d;margin:0 0 25px}
+.brand-hero h1{font-size:clamp(48px,7.8vw,116px);font-weight:700;letter-spacing:-.085em;line-height:1.01;margin-bottom:28px;max-width:780px}
+.brand-hero h1 span{display:block}
+.brand-marker{position:relative;width:fit-content;isolation:isolate}
+.brand-marker:after{content:"";position:absolute;z-index:-1;bottom:1%;left:-1%;width:103%;height:22%;background:#c6ff4a;border-radius:49% 35% 45% 21%;transform:rotate(-2deg);transform-origin:left;animation:draw-marker .85s .25s both}
+@keyframes draw-marker{from{transform:rotate(-2deg) scaleX(0)}to{transform:rotate(-2deg) scaleX(1)}}
+.brand-hero p.brand-lead{font-size:clamp(16px,1.7vw,21px);line-height:1.55;color:#454545;max-width:530px;margin:0 0 24px}
+.brand-start{display:inline-flex;align-items:center;gap:20px;text-decoration:none;font-weight:700;border-bottom:2px solid #0d0d0d;padding:7px 0}
+.brand-start>span:last-child{background:#c6ff4a;border:2px solid #0d0d0d;border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.brand-hero-art{position:relative;max-width:400px;justify-self:center;transform:rotate(-7deg);animation:brand-in .9s cubic-bezier(.16,1,.3,1) both}
+.brand-hero-art img{width:100%;height:auto;mix-blend-mode:multiply}
+.brand-ray{position:absolute;width:18%;height:12%;border-top:5px solid #0d0d0d;border-radius:50%;right:5%;top:12%;transform:rotate(-35deg)}
+@keyframes brand-in{from{transform:rotate(-15deg) scale(.8);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:1}}
+.bs-subnav{top:0;padding:12px 24px 20px;z-index:500;pointer-events:none}
+.bs-subnav-inner{pointer-events:auto;border:2px solid #111;background:#fff;box-shadow:4px 4px 0 #111;border-radius:100px;padding:5px;flex-wrap:nowrap}
+.bs-tab{color:#333;white-space:nowrap}
+.bs-tab.active{background:#c6ff4a;color:#111}
+.bs-section{padding:clamp(60px,8vw,110px) 0;border-bottom:2px solid #111;scroll-margin-top:100px}
+.bs-section .zigzag{align-items:center;gap:clamp(25px,6vw,80px)}
+.bs-section .zigzag-text{min-width:0}
+.bs-section .zigzag-eyebrow{display:inline-block;font-size:13px;font-weight:700;color:#111;padding:6px 12px;border:2px solid #111;box-shadow:3px 3px 0 #c6ff4a;transform:rotate(-2deg);margin:0 0 20px}
+.bs-section .zigzag-text h2{font-size:clamp(34px,4.2vw,58px);letter-spacing:-.06em;line-height:1.05;font-weight:700;margin-bottom:22px}
+.bs-section .zigzag-text p.zigzag-desc{color:#414141;font-size:17px;line-height:1.65;max-width:590px}
+.bs-section .bs-checklist{gap:10px}
+.bs-section .bs-checklist li{font-size:15px;opacity:1!important;transform:none!important}
+.bs-section .bs-checklist .check-icon{border:1.5px solid #111;background:#c6ff4a;color:#111;transform:none}
+.bs-section .zigzag-visual{min-height:0;border:2px solid #111;background:#f4f3ef;border-radius:10px;overflow:hidden;box-shadow:8px 8px 0 #111;transform:none!important}
+.bs-section .zigzag-visual::after{display:none!important}
+.bs-section .zigzag-visual.single img,.bs-section .assets-card img.assets-bg{position:static;width:100%;height:auto;object-fit:contain;opacity:1;transform:none!important}
+.bs-section .assets-card{position:static;width:100%;height:auto}
+.bs-section:nth-of-type(even) .zigzag-visual{order:-1}
+.brand-lab{margin-top:42px;border:2px solid #111;background:#f4f3ef;overflow:hidden;position:relative;border-radius:12px;box-shadow:5px 5px 0 #111}
+.lab-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;border-bottom:2px solid #111;font:700 12px 'Space Mono',monospace;text-transform:uppercase;background:#fff}
+.brand-play{border:1.5px solid #111;background:#c6ff4a;padding:8px 12px;border-radius:100px;color:#111;font:700 12px Inter,sans-serif;cursor:pointer}
+.brand-play[aria-pressed=true]{background:#111;color:#fff}
+.lab-visual{position:relative;height:clamp(290px,40vw,480px);overflow:hidden;isolation:isolate}
+.lab-controls{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:2px solid #111}
+.brand-step{background:white;color:#111;text-align:left;border:0;border-right:1px solid #111;padding:17px 14px;min-height:64px;font:700 14px Inter,sans-serif;display:flex;gap:10px;align-items:center;cursor:pointer;transition:background .25s}
+.brand-step:last-child{border-right:0}
+.brand-step:hover{background:#f0f8dc}
+.brand-step[aria-pressed=true]{background:#c6ff4a}
+.step-index{font:700 11px 'Space Mono',monospace;opacity:.65}
+.brand-step:focus-visible,.brand-play:focus-visible{outline:3px solid #111;outline-offset:-4px}
+.lab-explain{padding:22px 24px 25px;background:#fff;border-top:1px solid #111;min-height:132px}
+.brand-note h3{font-size:23px;line-height:1.15;letter-spacing:-.035em;margin-bottom:8px}
+.brand-note p{font-size:16px;line-height:1.55;max-width:850px;color:#393939}
+.brand-note[hidden]{display:none}
+.map-art{position:absolute;inset:8% 12%;background:repeating-linear-gradient(0deg,transparent 0 39px,#d8d8d8 40px),repeating-linear-gradient(90deg,transparent 0 39px,#d8d8d8 40px);}
+.map-axis{position:absolute;background:#111;opacity:.7}.map-axis.x{height:2px;left:0;right:0;top:50%}.map-axis.y{width:2px;top:0;bottom:0;left:50%}
+.axis-label{font:700 11px 'Space Mono',monospace;position:absolute;background:#f4f3ef;padding:2px 6px}.axis-top{top:0;left:52%}.axis-bottom{bottom:0;left:52%}.axis-side{right:0;bottom:50%}
+.map-dot{position:absolute;width:18px;height:18px;border:2px solid #111;border-radius:50%;background:#fff;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .5s}
+.d1{top:64%;left:18%}.d2{top:30%;left:26%}.d3{top:64%;left:63%}.d4{top:77%;left:38%}.d5{top:43%;left:44%}
+.map-target{position:absolute;left:74%;top:17%;width:66px;height:66px;border:2px dashed #111;border-radius:50%;display:grid;place-items:center;transform:scale(.3);opacity:0;transition:.65s cubic-bezier(.16,1,.3,1);font:700 24px 'Space Grotesk',sans-serif;background:#c6ff4a}
+.map-note{position:absolute;left:52%;top:30%;padding:8px 11px;border:2px solid #111;background:white;font-weight:700;font-size:12px;transform:rotate(-5deg) translateY(15px);opacity:0;transition:.5s}
+.map-offer{position:absolute;left:8%;right:8%;bottom:3%;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;background:#111;color:#fff;padding:12px;border-radius:8px;font-size:clamp(12px,2vw,19px);font-weight:700;opacity:0;transform:translateY(25px);transition:.5s}
+.map-offer b{color:#c6ff4a}
+.lab-strategy:not([data-act="0"]) .map-target{opacity:1;transform:scale(1)}
+.lab-strategy[data-act="1"] .map-dot{transform:scale(.75)}
+.lab-strategy[data-act="2"] .map-note,.lab-strategy[data-act="3"] .map-note{opacity:1;transform:rotate(-5deg)}
+.lab-strategy[data-act="3"] .map-offer{opacity:1;transform:translateY(0)}
+.lab-identity .lab-visual{background:#111}
+.identity-art{position:absolute;inset:6%;display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:1fr 1fr;gap:12px}
+.identity-art>div{border:2px solid #111;border-radius:7px;min-width:0;min-height:0;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .5s;overflow:hidden}
+.logo-sheet{grid-row:span 2;display:grid;place-items:center;background:white;position:relative;transform:rotate(-4deg);box-shadow:5px 5px 0 #c6ff4a}
+.logo-sheet img{max-height:100%;width:100%;height:100%;object-fit:contain}
+.logo-sheet i{position:absolute;inset:12%;border:1px dashed #999;pointer-events:none;transition:opacity .5s}
+.swatch-sheet{display:flex;flex-direction:column;opacity:.35;transform:translateX(15px);background:white}
+.swatch{flex:1;display:grid;align-items:center;padding:4px 10px;font:700 clamp(9px,1.3vw,16px) 'Space Mono',monospace}
+.swatch.lime{background:#c6ff4a}.swatch.ink{background:#0d0d0d;color:#fff}.swatch.white{background:#fff}
+.type-sheet{background:#f4f3ef;display:flex;flex-direction:column;justify-content:center;padding:8px 12px;opacity:.35;transform:translateY(12px)}
+.type-sheet b{font:700 clamp(40px,7vw,100px)/.95 'Space Grotesk',sans-serif;letter-spacing:-.1em}
+.type-sheet span{font-size:clamp(9px,1.2vw,14px)}
+.application-sheet{position:absolute;right:8%;bottom:6%;height:68%;width:39%;background:#c6ff4a;padding:10px 15px;box-shadow:6px 6px 0 #fff;opacity:0;transform:translateY(35px) rotate(9deg);display:flex;flex-direction:column;justify-content:center}
+.application-sheet strong{font:700 clamp(28px,5vw,70px)/.95 'Space Grotesk',sans-serif;letter-spacing:-.1em}
+.application-sheet i{width:72%;height:5px;background:#111;border-radius:50%;transform:rotate(-5deg);margin-top:8px}
+.lab-identity:not([data-act="0"]) .swatch-sheet{opacity:1;transform:none}
+.lab-identity:not([data-act="0"]) .logo-sheet i{opacity:0}
+.lab-identity[data-act="2"] .type-sheet,.lab-identity[data-act="3"] .type-sheet{opacity:1;transform:none}
+.lab-identity[data-act="3"] .application-sheet{opacity:1;transform:rotate(5deg)}
+.lab-website .lab-visual{background:#c6ff4a}
+.web-art{position:absolute;inset:8% 9%}
+.web-browser{position:absolute;left:0;top:0;width:78%;height:90%;border:2px solid #111;background:white;box-shadow:7px 7px 0 #111;border-radius:9px;overflow:hidden;transition:.65s}
+.browser-bar{display:flex;gap:4px;align-items:center;padding:8px;border-bottom:2px solid #111;background:#f4f3ef;font:10px 'Space Mono',monospace}
+.browser-bar i{width:8px;height:8px;border:1px solid #111;border-radius:50%;background:#fff}.browser-bar span{margin-left:5px}
+.mini-page{padding:clamp(8px,2vw,24px)}
+.mini-nav{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.mini-hero{display:flex;align-items:center;justify-content:space-between;margin:9px 0;gap:4px}
+.mini-hero strong,.mini-phone strong{font:700 clamp(24px,5vw,72px)/.9 'Space Grotesk',sans-serif;letter-spacing:-.09em}
+.mini-hero img{width:34%;height:auto;max-height:100px;object-fit:contain}
+.mini-link{display:inline-block;background:#111;color:white;border-radius:30px;font-weight:700;padding:5px 10px;font-size:clamp(9px,1.2vw,14px)}
+.mini-lines{display:flex;gap:6px;margin-top:12px}.mini-lines i{height:clamp(20px,4vw,48px);background:#ddd;flex:1;border-radius:3px}
+.mini-phone{position:absolute;right:0;bottom:0;width:27%;height:85%;border:3px solid #111;box-shadow:5px 5px 0 #111;background:white;border-radius:16px;opacity:0;transform:translateX(45px);transition:.6s;overflow:hidden}
+.phone-notch{margin:5px auto;width:35%;height:5px;border-radius:30px;background:#111}
+.mini-phone .mini-page{display:flex;flex-direction:column;gap:8px;padding:9px}.mini-phone .mini-page>b{font-size:10px}.mini-phone strong{font-size:clamp(17px,3vw,42px)}.mini-phone img{width:60%;height:auto;align-self:center}
+.lab-website[data-act="0"] .mini-hero strong,.lab-website[data-act="0"] .mini-hero img,.lab-website[data-act="0"] .mini-link,.lab-website[data-act="0"] .mini-nav{filter:grayscale(1);color:transparent;background:#ddd;border-radius:4px}
+.lab-website[data-act="0"] .mini-hero img{opacity:.15}
+.lab-website:not([data-act="0"]) .web-browser{transform:rotate(-2deg)}
+.lab-website[data-act="2"] .mini-phone,.lab-website[data-act="3"] .mini-phone{opacity:1;transform:rotate(4deg)}
+.web-checks{position:absolute;left:7%;bottom:0;display:flex;gap:4px;flex-wrap:wrap;opacity:0;transform:translateY(10px);transition:.5s}
+.web-checks span{font-size:10px;font-weight:700;background:white;border:1px solid #111;border-radius:20px;padding:4px 7px}
+.lab-website[data-act="2"] .web-checks{opacity:1;transform:none}
+.launch-stamp{position:absolute;right:3%;top:0;background:#111;color:#c6ff4a;border:2px dashed #c6ff4a;padding:10px;font-weight:700;font-size:clamp(10px,2vw,20px);transform:rotate(8deg) scale(.2);opacity:0;transition:.55s}
+.lab-website[data-act="3"] .launch-stamp{opacity:1;transform:rotate(8deg) scale(1)}
+.asset-art{position:absolute;inset:7% 9%;perspective:700px}
+.folder-back,.folder-front{position:absolute;left:25%;width:50%;height:52%;bottom:8%;border:2px solid #111;border-radius:10px;background:#c6ff4a;box-shadow:6px 6px 0 #111;transition:.65s}
+.folder-back{bottom:19%;height:48%;background:#a9d935}.folder-back:before{content:"";position:absolute;width:42%;height:23%;background:#a9d935;border:2px solid #111;border-bottom:0;border-radius:8px 8px 0 0;top:-23%;left:-2px}
+.folder-front{display:flex;flex-direction:column;justify-content:center;padding:15px 20px;transform:rotateX(-10deg)}
+.folder-front strong{font:700 clamp(40px,6vw,88px)/.8 'Space Grotesk',sans-serif;letter-spacing:-.08em}
+.folder-front span{font-size:12px;margin-top:10px;font-weight:700}
+.file{position:absolute;width:24%;height:43%;top:6%;background:white;border:2px solid #111;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:clamp(8px,1.4vw,14px);gap:7px;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .5s;box-shadow:3px 3px 0 #111}
+.file b{font:700 clamp(23px,3.8vw,50px) 'Space Grotesk',sans-serif}
+.f1{left:0;transform:rotate(-8deg)}.f2{left:25%;transform:rotate(3deg)}.f3{left:50%;transform:rotate(-3deg)}.f4{left:75%;transform:rotate(8deg)}
+.lab-brand-assets[data-act="1"] .file{transform:rotate(0) translateY(4px);border-bottom:7px solid #c6ff4a}
+.lab-brand-assets[data-act="2"] .f1,.lab-brand-assets[data-act="3"] .f1{transform:translate(125%,76%) rotate(-12deg) scale(.6)}
+.lab-brand-assets[data-act="2"] .f2,.lab-brand-assets[data-act="3"] .f2{transform:translate(45%,74%) scale(.6)}
+.lab-brand-assets[data-act="2"] .f3,.lab-brand-assets[data-act="3"] .f3{transform:translate(-45%,74%) scale(.6)}
+.lab-brand-assets[data-act="2"] .f4,.lab-brand-assets[data-act="3"] .f4{transform:translate(-125%,76%) rotate(12deg) scale(.6)}
+.lab-brand-assets[data-act="3"] .folder-front,.lab-brand-assets[data-act="3"] .folder-back{transform:rotate(-5deg) translateY(-12px)}
+.asset-stamp{position:absolute;right:0;bottom:4%;padding:9px 12px;background:#111;color:#c6ff4a;font-weight:700;transform:scale(.2) rotate(10deg);opacity:0;transition:.6s}
+.lab-brand-assets[data-act="3"] .asset-stamp{opacity:1;transform:scale(1) rotate(10deg)}
+.cta-band{margin-top:70px;border-radius:12px}
+@media(max-width:760px){.brand-hero-grid{grid-template-columns:1fr;gap:15px}.brand-hero-art{width:45%;max-width:220px;justify-self:end;margin-top:-5px}.brand-hero h1{font-size:clamp(47px,11vw,74px)}.bs-subnav{position:relative;padding:5px 14px 14px}.bs-subnav-inner{width:100%;justify-content:space-around;gap:0}.bs-tab{font-size:11px;padding:11px 8px}.bs-section{scroll-margin-top:25px;padding:52px 0}.bs-section .zigzag{grid-template-columns:1fr;gap:27px}.bs-section:nth-of-type(even) .zigzag-visual,.bs-section .zigzag.reverse .zigzag-visual{order:2}.bs-section .zigzag-text h2{font-size:37px}.brand-lab{margin-top:26px}.lab-top{padding:10px;font-size:10px}.brand-play{font-size:10px;padding:8px}.lab-controls{grid-template-columns:1fr 1fr}.brand-step{font-size:12px;padding:12px 9px;min-height:48px}.brand-step:nth-child(2){border-right:0}.brand-step:nth-child(-n+2){border-bottom:1px solid #111}.lab-explain{padding:17px;min-height:150px}.brand-note h3{font-size:21px}.brand-note p{font-size:15px}.lab-visual{height:280px}.map-art{inset:8% 7%}.map-target{width:48px;height:48px;font-size:17px}.map-note{left:42%;top:36%;font-size:10px}.identity-art{inset:8% 5%;gap:8px}.web-art{inset:9% 6%}.mini-phone{width:31%}.web-browser{width:81%}.asset-art{inset:9% 5%}.folder-front{padding:8px 12px}.folder-front span{font-size:10px}.quick-actions{bottom:12px;right:8px}.quick-btn{width:42px;height:42px}.brand-lab{margin-right:8px}.lab-controls,.lab-explain{padding-right:7px}.cta-band{margin-top:52px}}
+@media(prefers-reduced-motion:reduce){.brand-hero-art,.brand-marker:after{animation:none}.brand-lab *, .brand-lab *:before{transition:none!important}}
+
+</style>
 </head>
 <body data-km-brand-preload>
 <div class="km-brand-preload" role="status" aria-label="KM.dev loading">
@@ -481,13 +611,7 @@
     </div>
 </div>
 
-<section class="bs-intro reveal visible">
-    <div class="container">
-        <div class="eyebrow-badge"><span class="dot"></span> <span data-en="Brand system" data-nl="Brand system">Brand system</span></div>
-        <h1 data-en-html="One system. <span class=&quot;muted&quot;>Three parts, one outcome.</span>" data-nl-html="Eén systeem. <span class=&quot;muted&quot;>Drie onderdelen, één resultaat.</span>">One system. <span class="muted">Three parts, one outcome.</span></h1>
-        <p data-en="Strategy, identity and website aren't separate projects — they're one system. This page breaks down exactly what's included in each part, and what you actually walk away with." data-nl="Strategie, identiteit en website zijn geen losse projecten — het is één systeem. Deze pagina laat precies zien wat elk onderdeel inhoudt, en wat je uiteindelijk in handen krijgt.">Strategy, identity and website aren't separate projects — they're one system. This page breaks down exactly what's included in each part, and what you actually walk away with.</p>
-    </div>
-</section>
+<section class="bs-intro brand-hero"><div class="container brand-hero-grid"><div><p class="brand-kicker" data-en="The brand system" data-nl="Het brand system">The brand system</p><h1><span data-en="Not just a logo." data-nl="Niet zomaar een logo.">Not just a logo.</span><span class="brand-marker" data-en="A whole brand." data-nl="Een heel merk.">A whole brand.</span></h1><p class="brand-lead" data-en="From the first strategic choices to the final files. See how every decision connects, and what you get at each stage." data-nl="Van de eerste strategische keuzes tot de laatste bestanden. Ontdek hoe elke beslissing samenhangt en wat je per fase ontvangt.">From the first strategic choices to the final files. See how every decision connects, and what you get at each stage.</p><a href="#strategy" class="brand-start"><span data-en="Explore the process" data-nl="Ontdek het proces">Explore the process</span> <span aria-hidden="true">↓</span></a></div><div class="brand-hero-art"><img src="assets/km-dev-brush-logo.png" alt="KM.dev" width="1254" height="1254"><div class="brand-ray" aria-hidden="true"></div></div></div></section>
 
 <nav class="bs-subnav">
     <div class="bs-subnav-inner">
@@ -502,81 +626,81 @@
     <div class="container">
 
         <!-- 01 Strategy -->
-        <section class="bs-section" id="strategy">
+        <section class="bs-section" data-km-done="1" id="strategy">
             <div class="zigzag">
                 <div class="zigzag-text">
                     <span class="zigzag-eyebrow" data-en="01 — Strategy" data-nl="01 — Strategie">01 — Strategy</span>
                     <h2 data-en="Get the offer right before you design anything." data-nl="Zet eerst het aanbod recht, voordat er iets wordt ontworpen.">Get the offer right before you design anything.</h2>
-                    <p class="zigzag-desc" data-en="Most brands fail before design even starts — because the positioning, offer and pricing were never solid to begin with. Strategy is where we figure out who you're really for, what you're actually selling, and how to price it with confidence." data-nl="De meeste merken falen nog vóór het ontwerp begint — omdat de positionering, het aanbod en de prijzen nooit goed op orde waren. Bij Strategie bepalen we wie je doelgroep werkelijk is, wat je daadwerkelijk verkoopt, en hoe je dat met vertrouwen kunt prijzen.">Most brands fail before design even starts — because the positioning, offer and pricing were never solid to begin with. Strategy is where we figure out who you're really for, what you're actually selling, and how to price it with confidence.</p>
+                    <p class="zigzag-desc" data-en="Before design begins, we need to understand the positioning, offer and pricing. Strategy is where we figure out who you’re really for, what you’re selling and how to price it with confidence." data-nl="Vóór het ontwerp begint, maken we positionering, aanbod en prijsstelling helder. We bepalen wie je doelgroep is, wat je verkoopt en hoe je dat met vertrouwen kunt prijzen.">Before design begins, we need to understand the positioning, offer and pricing. Strategy is where we figure out who you’re really for, what you’re selling and how to price it with confidence.</p>
                     <ul class="bs-checklist">
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Market positioning" data-nl="Marktpositionering">Market positioning</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Offer architecture &amp; pricing" data-nl="Aanbod-architectuur &amp; prijsstelling">Offer architecture &amp; pricing</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Brand voice &amp; messaging" data-nl="Merkstem &amp; boodschap">Brand voice &amp; messaging</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Customer journey mapping" data-nl="Customer journey in kaart brengen">Customer journey mapping</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Growth roadmap" data-nl="Groeiroutekaart">Growth roadmap</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Market positioning" data-nl="Marktpositionering">Market positioning</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Offer architecture &amp; pricing" data-nl="Aanbod-architectuur &amp; prijsstelling">Offer architecture &amp; pricing</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Brand voice &amp; messaging" data-nl="Merkstem &amp; boodschap">Brand voice &amp; messaging</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Customer journey mapping" data-nl="Customer journey in kaart brengen">Customer journey mapping</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Growth roadmap" data-nl="Groeiroutekaart">Growth roadmap</span></li>
                     </ul>
                 </div>
                 <div class="zigzag-visual single">
                     <img src="foto's/stratgeyfoto.png" alt="KM.dev strategy session mapping out positioning and roadmap" data-en-alt="KM.dev strategy session mapping out positioning and roadmap" data-nl-alt="KM.dev strategiesessie waarin positionering en routekaart worden uitgewerkt" loading="lazy">
                 </div>
             </div>
-        </section>
+        <div class="brand-lab lab-strategy" data-act="0"><div class="lab-top"><span data-en="Interactive process" data-nl="Interactief proces">Interactive process</span><button class="brand-play" type="button" aria-pressed="false"><span data-en="Play sequence" data-nl="Speel de stappen af">Play sequence</span></button></div><div class="lab-visual" aria-hidden="true"><div class="map-art"><div class="map-axis x"></div><div class="map-axis y"></div><span class="axis-label axis-top" data-en="Distinctive" data-nl="Onderscheidend">Distinctive</span><span class="axis-label axis-bottom" data-en="Generic" data-nl="Algemeen">Generic</span><span class="axis-label axis-side" data-en="Market" data-nl="Markt">Market</span><i class="map-dot d1"></i><i class="map-dot d2"></i><i class="map-dot d3"></i><i class="map-dot d4"></i><i class="map-dot d5"></i><div class="map-target"><span>KM.</span></div><div class="map-note"><span data-en="Audience + need" data-nl="Doelgroep + behoefte">Audience + need</span></div><div class="map-offer"><span data-en="Promise" data-nl="Belofte">Promise</span><b>+</b><span data-en="Proof" data-nl="Bewijs">Proof</span><b>+</b><span data-en="Offer" data-nl="Aanbod">Offer</span></div></div></div><div class="lab-controls" role="group" aria-label="Process steps"><button type="button" class="brand-step" data-step="0" aria-pressed="true"><span class="step-index">01</span><span data-en="Read the market" data-nl="Lees de markt">Read the market</span></button><button type="button" class="brand-step" data-step="1" aria-pressed="false"><span class="step-index">02</span><span data-en="Find the gap" data-nl="Vind de ruimte">Find the gap</span></button><button type="button" class="brand-step" data-step="2" aria-pressed="false"><span class="step-index">03</span><span data-en="Position the brand" data-nl="Positioneer het merk">Position the brand</span></button><button type="button" class="brand-step" data-step="3" aria-pressed="false"><span class="step-index">04</span><span data-en="Shape the offer" data-nl="Vorm het aanbod">Shape the offer</span></button></div><div class="lab-explain"><div class="brand-note" data-note="0"><h3 data-en="Read the market" data-nl="Lees de markt">Read the market</h3><p data-en="We compare alternatives, customer needs and current messaging to identify genuine opportunities." data-nl="We vergelijken alternatieven, klantbehoeften en bestaande boodschappen om echte kansen te vinden.">We compare alternatives, customer needs and current messaging to identify genuine opportunities.</p></div><div class="brand-note" data-note="1" hidden><h3 data-en="Find the gap" data-nl="Vind de ruimte">Find the gap</h3><p data-en="We isolate an underserved need and decide which audience matters most." data-nl="We bepalen welke behoefte onvoldoende wordt ingevuld en welke doelgroep het belangrijkst is.">We isolate an underserved need and decide which audience matters most.</p></div><div class="brand-note" data-note="2" hidden><h3 data-en="Position the brand" data-nl="Positioneer het merk">Position the brand</h3><p data-en="We connect the audience, promise and evidence into one clear proposition." data-nl="We verbinden doelgroep, belofte en bewijs tot één duidelijke propositie.">We connect the audience, promise and evidence into one clear proposition.</p></div><div class="brand-note" data-note="3" hidden><h3 data-en="Shape the offer" data-nl="Vorm het aanbod">Shape the offer</h3><p data-en="We define the offer, scope and pricing logic, then map a route from first contact to conversion." data-nl="We bepalen aanbod, scope en prijslogica en brengen de route van eerste contact tot conversie in kaart.">We define the offer, scope and pricing logic, then map a route from first contact to conversion.</p></div></div></div></section>
 
         <!-- 02 Identity -->
-        <section class="bs-section" id="identity">
+        <section class="bs-section" data-km-done="1" id="identity">
             <div class="zigzag reverse">
                 <div class="zigzag-text">
                     <span class="zigzag-eyebrow" data-en="02 — Identity" data-nl="02 — Identiteit">02 — Identity</span>
                     <h2 data-en="A visual language people actually recognize." data-nl="Een visuele taal die mensen ook echt herkennen.">A visual language people actually recognize.</h2>
                     <p class="zigzag-desc" data-en="Logo, color, type and every touchpoint in between — built into one coherent system, then documented so anyone on your team can use it correctly, forever." data-nl="Logo, kleur, typografie en alle contactmomenten daartussen — samengebracht in één samenhangend systeem, en vastgelegd zodat iedereen in je team het correct kan blijven gebruiken.">Logo, color, type and every touchpoint in between — built into one coherent system, then documented so anyone on your team can use it correctly, forever.</p>
                     <ul class="bs-checklist">
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Logo &amp; wordmark" data-nl="Logo &amp; woordmerk">Logo &amp; wordmark</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Color &amp; type system" data-nl="Kleur- &amp; typesysteem">Color &amp; type system</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Brand guidelines document" data-nl="Brand guidelines document">Brand guidelines document</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Social &amp; content templates" data-nl="Social- &amp; contentsjablonen">Social &amp; content templates</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Print &amp; merch-ready assets" data-nl="Print- &amp; merchandise-klare assets">Print &amp; merch-ready assets</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Logo &amp; wordmark" data-nl="Logo &amp; woordmerk">Logo &amp; wordmark</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Color &amp; type system" data-nl="Kleur- &amp; typesysteem">Color &amp; type system</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Brand guidelines document" data-nl="Brand guidelines document">Brand guidelines document</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Social &amp; content templates" data-nl="Social- &amp; contentsjablonen">Social &amp; content templates</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Print &amp; merch-ready assets" data-nl="Print- &amp; merchandise-klare assets">Print &amp; merch-ready assets</span></li>
                     </ul>
                 </div>
                 <div class="zigzag-visual single">
                     <img src="foto's/Identity.png" alt="KM.dev brand identity system — guidelines, logo, colors and typography" data-en-alt="KM.dev brand identity system — guidelines, logo, colors and typography" data-nl-alt="KM.dev merkidentiteitssysteem — richtlijnen, logo, kleuren en typografie" loading="lazy">
                 </div>
             </div>
-        </section>
+        <div class="brand-lab lab-identity" data-act="0"><div class="lab-top"><span data-en="Interactive process" data-nl="Interactief proces">Interactive process</span><button class="brand-play" type="button" aria-pressed="false"><span data-en="Play sequence" data-nl="Speel de stappen af">Play sequence</span></button></div><div class="lab-visual" aria-hidden="true"><div class="identity-art"><div class="logo-sheet"><img src="assets/km-dev-brush-logo.png" alt="KM.dev" width="1254" height="1254"><i></i></div><div class="swatch-sheet"><div class="swatch lime">#C6FF4A</div><div class="swatch ink">#0D0D0D</div><div class="swatch white">#FFFFFF</div></div><div class="type-sheet"><b>Aa.</b><span>Space Grotesk</span><span>Inter / ABC abc 123</span></div><div class="application-sheet"><small>KM.DEV</small><strong>Make it<br>work.</strong><i></i></div></div></div><div class="lab-controls" role="group" aria-label="Process steps"><button type="button" class="brand-step" data-step="0" aria-pressed="true"><span class="step-index">01</span><span data-en="Logo construction" data-nl="Logo ontwikkeling">Logo construction</span></button><button type="button" class="brand-step" data-step="1" aria-pressed="false"><span class="step-index">02</span><span data-en="Color system" data-nl="Kleursysteem">Color system</span></button><button type="button" class="brand-step" data-step="2" aria-pressed="false"><span class="step-index">03</span><span data-en="Typography" data-nl="Typografie">Typography</span></button><button type="button" class="brand-step" data-step="3" aria-pressed="false"><span class="step-index">04</span><span data-en="Real applications" data-nl="Echte toepassingen">Real applications</span></button></div><div class="lab-explain"><div class="brand-note" data-note="0"><h3 data-en="Logo construction" data-nl="Logo ontwikkeling">Logo construction</h3><p data-en="Explore a recognizable silhouette, proportions and variations that work at different sizes." data-nl="We onderzoeken een herkenbaar silhouet, verhoudingen en varianten die op verschillende formaten werken.">Explore a recognizable silhouette, proportions and variations that work at different sizes.</p></div><div class="brand-note" data-note="1" hidden><h3 data-en="Color system" data-nl="Kleursysteem">Color system</h3><p data-en="Choose primary and supporting colors with contrast and consistent use in mind." data-nl="We kiezen hoofd- en ondersteunende kleuren met aandacht voor contrast en consistent gebruik.">Choose primary and supporting colors with contrast and consistent use in mind.</p></div><div class="brand-note" data-note="2" hidden><h3 data-en="Typography" data-nl="Typografie">Typography</h3><p data-en="Set a hierarchy for headlines, body text and small UI labels so the brand remains readable." data-nl="We maken een hiërarchie voor titels, lopende tekst en kleine UI-labels zodat het merk leesbaar blijft.">Set a hierarchy for headlines, body text and small UI labels so the brand remains readable.</p></div><div class="brand-note" data-note="3" hidden><h3 data-en="Real applications" data-nl="Echte toepassingen">Real applications</h3><p data-en="Bring those rules together in social, print and digital templates, then document them." data-nl="We brengen die regels samen in social-, print- en digitale templates en leggen ze vast.">Bring those rules together in social, print and digital templates, then document them.</p></div></div></div></section>
 
         <!-- 03 Website -->
-        <section class="bs-section" id="website">
+        <section class="bs-section" data-km-done="1" id="website">
             <div class="zigzag">
                 <div class="zigzag-text">
                     <span class="zigzag-eyebrow" data-en="03 — Website" data-nl="03 — Website">03 — Website</span>
                     <h2 data-en="A site built to convert, not just to look good." data-nl="Een site die gebouwd is om te converteren, niet alleen om er goed uit te zien.">A site built to convert, not just to look good.</h2>
                     <p class="zigzag-desc" data-en="Fully responsive, no bloated CMS, booking and contact flows built in, animation that feels intentional, and the SEO fundamentals covered from day one." data-nl="Volledig responsive, geen opgeblazen CMS, boekings- en contactflows ingebouwd, animatie die doelbewust aanvoelt, en de SEO-basis vanaf dag één op orde.">Fully responsive, no bloated CMS, booking and contact flows built in, animation that feels intentional, and the SEO fundamentals covered from day one.</p>
                     <ul class="bs-checklist">
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Responsive, no-CMS static build" data-nl="Responsive, CMS-vrije statische build">Responsive, no-CMS static build</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Booking &amp; contact flows" data-nl="Boekings- &amp; contactflows">Booking &amp; contact flows</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="On-page SEO fundamentals" data-nl="On-page SEO-basis">On-page SEO fundamentals</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Motion &amp; micro-interactions" data-nl="Motion &amp; micro-interacties">Motion &amp; micro-interactions</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Fast, lightweight hosting" data-nl="Snelle, lichte hosting">Fast, lightweight hosting</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Responsive, no-CMS static build" data-nl="Responsive, CMS-vrije statische build">Responsive, no-CMS static build</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Booking &amp; contact flows" data-nl="Boekings- &amp; contactflows">Booking &amp; contact flows</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="On-page SEO fundamentals" data-nl="On-page SEO-basis">On-page SEO fundamentals</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Motion &amp; micro-interactions" data-nl="Motion &amp; micro-interacties">Motion &amp; micro-interactions</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Fast, lightweight hosting" data-nl="Snelle, lichte hosting">Fast, lightweight hosting</span></li>
                     </ul>
                 </div>
                 <div class="zigzag-visual single">
                     <img src="foto's/Website.png" alt="KM.dev website development workspace" data-en-alt="KM.dev website development workspace" data-nl-alt="KM.dev website-ontwikkelwerkplek" loading="lazy">
                 </div>
             </div>
-        </section>
+        <div class="brand-lab lab-website" data-act="0"><div class="lab-top"><span data-en="Interactive process" data-nl="Interactief proces">Interactive process</span><button class="brand-play" type="button" aria-pressed="false"><span data-en="Play sequence" data-nl="Speel de stappen af">Play sequence</span></button></div><div class="lab-visual" aria-hidden="true"><div class="web-art"><div class="web-browser"><div class="browser-bar"><i></i><i></i><i></i><span>km.dev / concept</span></div><div class="mini-page"><div class="mini-nav"><b>KM.dev</b><span>Menu</span></div><div class="mini-hero"><strong>Make it<br>work.</strong><img src="assets/km-dev-brush-logo.png" alt="" width="1254" height="1254"></div><div class="mini-link"><span data-en="Start a project" data-nl="Start een project">Start a project</span> ↗</div><div class="mini-lines"><i></i><i></i><i></i></div></div></div><div class="mini-phone"><div class="phone-notch"></div><div class="mini-page"><b>KM.dev</b><strong>Make it<br>work.</strong><img src="assets/km-dev-brush-logo.png" alt="" width="1254" height="1254"><div class="mini-link"><span data-en="Contact" data-nl="Contact">Contact</span> ↗</div></div></div><div class="web-checks"><span data-en="Mobile" data-nl="Mobiel">Mobile</span><span data-en="Accessibility" data-nl="Toegankelijkheid">Accessibility</span><span data-en="Contact flow" data-nl="Contactflow">Contact flow</span></div><div class="launch-stamp"><span data-en="Ready for launch" data-nl="Klaar voor livegang">Ready for launch</span></div></div></div><div class="lab-controls" role="group" aria-label="Process steps"><button type="button" class="brand-step" data-step="0" aria-pressed="true"><span class="step-index">01</span><span data-en="Wireframe" data-nl="Wireframe">Wireframe</span></button><button type="button" class="brand-step" data-step="1" aria-pressed="false"><span class="step-index">02</span><span data-en="Design &amp; build" data-nl="Ontwerp &amp; bouw">Design &amp; build</span></button><button type="button" class="brand-step" data-step="2" aria-pressed="false"><span class="step-index">03</span><span data-en="Test &amp; refine" data-nl="Test &amp; verfijn">Test &amp; refine</span></button><button type="button" class="brand-step" data-step="3" aria-pressed="false"><span class="step-index">04</span><span data-en="Launch" data-nl="Livegang">Launch</span></button></div><div class="lab-explain"><div class="brand-note" data-note="0"><h3 data-en="Wireframe" data-nl="Wireframe">Wireframe</h3><p data-en="Map the layout, navigation and conversion paths before adding visual detail." data-nl="We tekenen de indeling, navigatie en conversieroutes voordat we visueel detail toevoegen.">Map the layout, navigation and conversion paths before adding visual detail.</p></div><div class="brand-note" data-note="1" hidden><h3 data-en="Design &amp; build" data-nl="Ontwerp &amp; bouw">Design &amp; build</h3><p data-en="Translate the identity into responsive components, real content and intentional motion." data-nl="We vertalen de identiteit naar responsive componenten, echte content en doelgerichte motion.">Translate the identity into responsive components, real content and intentional motion.</p></div><div class="brand-note" data-note="2" hidden><h3 data-en="Test &amp; refine" data-nl="Test &amp; verfijn">Test &amp; refine</h3><p data-en="Check mobile layouts, accessibility, performance and the contact or booking flow." data-nl="We controleren mobiele indeling, toegankelijkheid, prestaties en de contact- of boekingsflow.">Check mobile layouts, accessibility, performance and the contact or booking flow.</p></div><div class="brand-note" data-note="3" hidden><h3 data-en="Launch" data-nl="Livegang">Launch</h3><p data-en="Prepare deployment, metadata and functional checks before the site goes live." data-nl="We bereiden deployment, metadata en functionele controles voor voordat de website live gaat.">Prepare deployment, metadata and functional checks before the site goes live.</p></div></div></div></section>
 
         <!-- 04 Brand assets -->
-        <section class="bs-section" id="brand-assets">
+        <section class="bs-section" data-km-done="1" id="brand-assets">
             <div class="zigzag reverse">
                 <div class="zigzag-text">
                     <span class="zigzag-eyebrow" data-en="04 — Brand assets" data-nl="04 — Brand assets">04 — Brand assets</span>
                     <h2 data-en="Everything you need to run with it, yourself." data-nl="Alles wat je nodig hebt om er zelf mee verder te gaan.">Everything you need to run with it, yourself.</h2>
                     <p class="zigzag-desc" data-en="You don't just get a live site — you get the full source package. Editable files, a proper style guide, and a month of support after we launch, so nothing feels like a black box." data-nl="Je krijgt niet alleen een live site — je krijgt het volledige bronbestanden-pakket. Bewerkbare bestanden, een echte stijlgids, en een maand support na livegang, zodat niets aanvoelt als een black box.">You don't just get a live site — you get the full source package. Editable files, a proper style guide, and a month of support after we launch, so nothing feels like a black box.</p>
                     <ul class="bs-checklist">
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Editable source files (Figma)" data-nl="Bewerkbare bronbestanden (Figma)">Editable source files (Figma)</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Icon &amp; asset library" data-nl="Icoon- &amp; assetbibliotheek">Icon &amp; asset library</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="PDF style guide" data-nl="PDF-stijlgids">PDF style guide</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Ready-to-use templates" data-nl="Kant-en-klare templates">Ready-to-use templates</span></li>
-                        <li><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="30 days of post-launch support" data-nl="30 dagen support na livegang">30 days of post-launch support</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Editable source files (Figma)" data-nl="Bewerkbare bronbestanden (Figma)">Editable source files (Figma)</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Icon &amp; asset library" data-nl="Icoon- &amp; assetbibliotheek">Icon &amp; asset library</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="PDF style guide" data-nl="PDF-stijlgids">PDF style guide</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="Ready-to-use templates" data-nl="Kant-en-klare templates">Ready-to-use templates</span></li>
+                        <li class="is-live"><span class="check-icon"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span data-en="30 days of post-launch support" data-nl="30 dagen support na livegang">30 days of post-launch support</span></li>
                     </ul>
                 </div>
                 <div class="zigzag-visual">
@@ -585,7 +709,7 @@
                     </div>
                 </div>
             </div>
-        </section>
+        <div class="brand-lab lab-brand-assets" data-act="0"><div class="lab-top"><span data-en="Interactive process" data-nl="Interactief proces">Interactive process</span><button class="brand-play" type="button" aria-pressed="false"><span data-en="Play sequence" data-nl="Speel de stappen af">Play sequence</span></button></div><div class="lab-visual" aria-hidden="true"><div class="asset-art"><div class="folder-back"></div><div class="file f1"><b>FIG</b>Design.fig</div><div class="file f2"><b>SVG</b>Logo.svg</div><div class="file f3"><b>PDF</b>Guidelines.pdf</div><div class="file f4"><b>ZIP</b>Templates.zip</div><div class="folder-front"><strong>KM.<br> KIT</strong><span>Brand assets</span></div><div class="asset-stamp"><span data-en="Your files." data-nl="Jouw bestanden.">Your files.</span></div></div></div><div class="lab-controls" role="group" aria-label="Process steps"><button type="button" class="brand-step" data-step="0" aria-pressed="true"><span class="step-index">01</span><span data-en="Collect the files" data-nl="Verzamel bestanden">Collect the files</span></button><button type="button" class="brand-step" data-step="1" aria-pressed="false"><span class="step-index">02</span><span data-en="Check consistency" data-nl="Controleer samenhang">Check consistency</span></button><button type="button" class="brand-step" data-step="2" aria-pressed="false"><span class="step-index">03</span><span data-en="Package the kit" data-nl="Maak het pakket">Package the kit</span></button><button type="button" class="brand-step" data-step="3" aria-pressed="false"><span class="step-index">04</span><span data-en="Hand over" data-nl="Draag over">Hand over</span></button></div><div class="lab-explain"><div class="brand-note" data-note="0"><h3 data-en="Collect the files" data-nl="Verzamel bestanden">Collect the files</h3><p data-en="Gather editable design files, brand marks, icons, components and templates." data-nl="We verzamelen bewerkbare ontwerpbestanden, merklogo’s, iconen, componenten en templates.">Gather editable design files, brand marks, icons, components and templates.</p></div><div class="brand-note" data-note="1" hidden><h3 data-en="Check consistency" data-nl="Controleer samenhang">Check consistency</h3><p data-en="Verify file formats, variant naming and how the assets match the guidelines." data-nl="We controleren bestandsformaten, variantnamen en de aansluiting op de richtlijnen.">Verify file formats, variant naming and how the assets match the guidelines.</p></div><div class="brand-note" data-note="2" hidden><h3 data-en="Package the kit" data-nl="Maak het pakket">Package the kit</h3><p data-en="Organize the deliverables into a useful structure with a guide for everyday use." data-nl="We ordenen de bestanden in een praktische structuur met een gids voor dagelijks gebruik.">Organize the deliverables into a useful structure with a guide for everyday use.</p></div><div class="brand-note" data-note="3" hidden><h3 data-en="Hand over" data-nl="Draag over">Hand over</h3><p data-en="Deliver the agreed source package and explain how to use it; the existing offer includes 30 days of post-launch support." data-nl="We leveren het afgesproken bronpakket op en leggen uit hoe je het gebruikt; het bestaande aanbod omvat 30 dagen support na livegang.">Deliver the agreed source package and explain how to use it; the existing offer includes 30 days of post-launch support.</p></div></div></div></section>
 
         <div class="cta-band">
             <svg class="cta-bolt" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M55 2 L15 58 H45 L38 98 L85 40 H52 L55 2Z" fill="#c6ff4a"/></svg>
@@ -867,73 +991,8 @@
         sections.forEach(sec => navObserver.observe(sec));
     })();
 
-    // ---------- GSAP effects ----------
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.set('.pill-nav', { y: -40, opacity: 0 });
-    gsap.to('.pill-nav', { y: 0, opacity: 1, duration: .8, ease: 'power3.out', delay: .1 });
-
-    const introTl = gsap.timeline({ delay: .2, defaults: { ease: 'power3.out' } });
-    introTl
-        .from('.eyebrow-badge', { y: 20, opacity: 0, duration: .6 })
-        .from('.bs-intro h1', { y: 30, opacity: 0, duration: .8 }, '-=.35')
-        .from('.bs-intro p', { y: 20, opacity: 0, duration: .6 }, '-=.5')
-        .from('.bs-subnav-inner', { y: 16, opacity: 0, duration: .6 }, '-=.3');
-
-    function initScrollReveals(){
-        function revealSection(sectionSelector, itemsSelector){
-            document.querySelectorAll(sectionSelector).forEach(section => {
-                const items = section.querySelectorAll(itemsSelector);
-                if (!items.length) return;
-                gsap.from(items, {
-                    y: 28, opacity: 0, duration: .7, stagger: .08, ease: 'power2.out',
-                    scrollTrigger: { trigger: section, start: 'top 85%' }
-                });
-            });
-        }
-        revealSection('.bs-section', '.zigzag-eyebrow, .zigzag-text h2, .zigzag-desc, .bs-checklist li');
-        revealSection('.footer', ':scope .footer-top > div, :scope .footer-top > .footer-col');
-
-        gsap.utils.toArray('.zigzag-visual').forEach(visual => {
-            gsap.from(visual, {
-                scale: .93, opacity: 0, duration: .9, ease: 'power3.out',
-                scrollTrigger: { trigger: visual, start: 'top 85%' }
-            });
-        });
-
-        gsap.from('.cta-band-inner > *', {
-            y: 24, opacity: 0, duration: .7, stagger: .1, ease: 'power2.out',
-            scrollTrigger: { trigger: '.cta-band', start: 'top 88%' }
-        });
-
-        ScrollTrigger.refresh();
-    }
-    if (document.readyState === 'complete'){ initScrollReveals(); }
-    else { window.addEventListener('load', initScrollReveals); }
-    window.addEventListener('load', () => setTimeout(() => ScrollTrigger.refresh(), 500));
-
-    document.querySelectorAll('.btn-primary, .btn-secondary, .quick-btn').forEach(btn => {
-        const strength = 16;
-        btn.addEventListener('mousemove', (e) => {
-            const r = btn.getBoundingClientRect();
-            const x = (e.clientX - r.left - r.width / 2) / r.width;
-            const y = (e.clientY - r.top - r.height / 2) / r.height;
-            gsap.to(btn, { x: x * strength, y: y * strength, duration: .4, ease: 'power2.out' });
-        });
-        btn.addEventListener('mouseleave', () => gsap.to(btn, { x: 0, y: 0, duration: .6, ease: 'elastic.out(1,0.4)' }));
-    });
-
-    document.querySelectorAll('.zigzag-visual').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - .5;
-            const y = (e.clientY - r.top) / r.height - .5;
-            gsap.to(card, { rotateY: x * 6, rotateX: -y * 6, transformPerspective: 800, duration: .5, ease: 'power2.out' });
-        });
-        card.addEventListener('mouseleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, duration: .6, ease: 'power3.out' }));
-    });
-
-
+    // Brand labs have independent animation timelines; text never starts hidden.
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
 </script>
 
 <!-- Safety net: runs independently of the script above, so it still works
@@ -957,5 +1016,38 @@
 <script src="km-motion.js"></script>
 <script src="km-brand-motion.js"></script>
 <script src="km-art-menu.js?v=1"></script>
+<script>
+(function(){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const labs=[...document.querySelectorAll('.brand-lab')];
+ labs.forEach(lab=>{
+  const buttons=[...lab.querySelectorAll('.brand-step')], play=lab.querySelector('.brand-play'), playText=play.querySelector('span');
+  let act=0,timer=null,visible=true,started=false;
+  const setAct=n=>{act=n;lab.dataset.act=String(n);buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));lab.querySelectorAll('.brand-note').forEach((el,i)=>el.hidden=i!==n)};
+  function playing(on){
+   clearInterval(timer);timer=null;
+   play.setAttribute('aria-pressed',String(on));
+   playText.dataset.en=on?'Pause sequence':'Play sequence';
+   playText.dataset.nl=on?'Pauzeer de stappen':'Speel de stappen af';
+   playText.textContent=document.documentElement.lang==='nl'?playText.dataset.nl:playText.dataset.en;
+   if(on){if(act===buttons.length-1)setAct(0);timer=setInterval(()=>{if(!visible||document.hidden)return;if(act===buttons.length-1){playing(false);return;}setAct(act+1)},2800);}
+  }
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{started=true;playing(false);setAct(i)}));
+  play.addEventListener('click',()=>{started=true;playing(!timer)});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(!visible&&timer)playing(false);if(visible&&!started&&!reduced.matches){started=true;playing(true)}},{threshold:.45}).observe(lab.querySelector('.lab-visual'));
+  setAct(0);
+ });
+ if(!reduced.matches&&'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+   if(!e.isIntersecting)return;observer.unobserve(e.target);
+   const p=e.target.querySelector('.zigzag-visual');
+   if(p&&p.animate)p.animate([{clipPath:'inset(0 100% 0 0 round 10px)'},{clipPath:'inset(0 0 0 0 round 10px)'}],{duration:760,easing:'cubic-bezier(.16,1,.3,1)'});
+  }),{threshold:.12});
+  document.querySelectorAll('.bs-section').forEach(s=>observer.observe(s));
+ }
+})();
+
+</script>
 </body>
 </html>
+
