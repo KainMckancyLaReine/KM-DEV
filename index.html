@@ -573,6 +573,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="km-creative.css">
 <link rel="stylesheet" href="km-home-experience.css">
+<link rel="stylesheet" href="km-pricing-dialog.css">
 </head>
 <body class="km-creative-home" data-km-brand-preload>
 <div class="km-brand-preload" role="status" aria-label="KM.dev loading">
@@ -667,32 +668,36 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
 </div>
 
 <!-- Pricing Modal -->
-<div class="pricing-modal" id="pricingModal">
-    <div class="pricing-content">
-        <button class="pricing-close" id="closePricing">&times;</button>
+<div class="pricing-modal km-price-dialog" id="pricingModal" role="dialog" aria-modal="true" aria-labelledby="kmPriceTitle" aria-hidden="true">
+    <div class="pricing-content" tabindex="-1">
+        <button class="pricing-close" id="closePricing" aria-label="Close pricing" data-en-title="Close pricing" data-nl-title="Prijzen sluiten"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
         <div class="pricing-header">
-            <div class="pill-logo">KM<span class="dot">.</span>dev</div>
-            <div class="pricing-eyebrow"><span class="dot"></span> <span data-en="Pricing" data-nl="Prijzen">Pricing</span></div>
-            <h3 data-en="One system. One fixed price." data-nl="Eén systeem. Eén vaste prijs.">One system. One fixed price.</h3>
-            <p class="pricing-subtitle" data-en="No hourly billing, no surprises — pick the scope that fits." data-nl="Geen uurtarief, geen verrassingen — kies de scope die bij je past.">No hourly billing, no surprises — pick the scope that fits.</p>
+            <img class="km-price-mark" src="assets/km-dev-brush-logo.png" alt="KM.dev" width="1254" height="1254">
+            <div class="km-price-heading">
+                <span class="pricing-eyebrow" data-en="Project pricing" data-nl="Projectprijzen">Project pricing</span>
+                <h3 id="kmPriceTitle"><span data-en="Your project." data-nl="Jouw project.">Your project.</span><span class="km-price-ink" data-en="Clear pricing." data-nl="Heldere prijzen.">Clear pricing.</span></h3>
+                <p class="pricing-subtitle" data-en="Choose the scope that fits. Fixed pricing agreed before we start." data-nl="Kies de scope die past. Vooraf spreken we de vaste prijs af.">Choose the scope that fits. Fixed pricing agreed before we start.</p>
+            </div>
         </div>
         <div class="pricing-list">
-            <div class="pricing-item">
+            <article class="pricing-item km-price-web">
+                <div class="km-price-art km-price-browser" aria-hidden="true"><i></i><i></i><i></i></div>
                 <div class="pricing-label"><span class="pricing-type" data-en="Standard" data-nl="Standaard">Standard</span><span class="pricing-details" data-en="Website design &amp; development" data-nl="Websiteontwerp &amp; ontwikkeling">Website design &amp; development</span></div>
-                <div class="pricing-item-right"><span class="pricing-price">€8,000</span><span class="pricing-duration" data-en="/ project" data-nl="/ project">/ project</span></div>
-            </div>
-            <div class="pricing-item featured">
-                <span class="pricing-badge-popular" data-en="Most popular" data-nl="Meest populair">Most popular</span>
+                <div class="pricing-item-right"><span class="pricing-price" data-en="€8,000" data-nl="€8.000">€8,000</span><span class="pricing-duration" data-en="/ project" data-nl="/ project">/ project</span></div>
+            </article>
+            <article class="pricing-item featured km-price-brand">
+                <div class="km-price-art km-price-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
                 <div class="pricing-label"><span class="pricing-type" data-en="Premium" data-nl="Premium">Premium</span><span class="pricing-details" data-en="Full brand identity + website" data-nl="Volledige merkidentiteit + website">Full brand identity + website</span></div>
-                <div class="pricing-item-right"><span class="pricing-price">€12,000</span><span class="pricing-duration" data-en="/ project" data-nl="/ project">/ project</span></div>
-            </div>
-            <div class="pricing-item">
+                <div class="pricing-item-right"><span class="pricing-price" data-en="€12,000" data-nl="€12.000">€12,000</span><span class="pricing-duration" data-en="/ project" data-nl="/ project">/ project</span></div>
+            </article>
+            <article class="pricing-item km-price-code">
+                <div class="km-price-art km-price-terminal" aria-hidden="true"><i></i><i></i><i></i></div>
                 <div class="pricing-label"><span class="pricing-type" data-en="Enterprise" data-nl="Enterprise">Enterprise</span><span class="pricing-details" data-en="Custom web application" data-nl="Maatwerk webapplicatie">Custom web application</span></div>
-                <div class="pricing-item-right"><span class="pricing-price" data-min="25000" data-max="45000">€25,000–€45,000</span><span class="pricing-duration" data-en="/ project" data-nl="/ project">/ project</span></div>
-            </div>
+                <div class="pricing-item-right"><span class="pricing-price km-price-range" data-en="€25,000–€45,000" data-nl="€25.000–€45.000">€25,000–€45,000</span><span class="pricing-duration" data-en="/ project" data-nl="/ project">/ project</span></div>
+            </article>
         </div>
         <div class="pricing-footer">
-            <button class="pricing-cta" id="pricingScheduleCall" data-en="Schedule a call →" data-nl="Plan een gesprek →">Schedule a call →</button>
+            <button class="pricing-cta" id="pricingScheduleCall"><span data-en="Discuss your project" data-nl="Bespreek je project">Discuss your project</span><span class="km-price-arrow" aria-hidden="true"></span></button>
             <p class="pricing-note" data-en-html="All projects include 3 rounds of revisions and 30 days of post-launch support. Custom packages available for ongoing collaborations.<br><a href=&quot;pricing.html&quot; style=&quot;color:var(--ink);font-weight:600;text-decoration:underline;&quot;>See full pricing details &amp; FAQ →</a>" data-nl-html="Elk project omvat 3 rondes feedback en 30 dagen ondersteuning na livegang. Aangepaste pakketten beschikbaar voor doorlopende samenwerkingen.<br><a href=&quot;pricing.html&quot; style=&quot;color:var(--ink);font-weight:600;text-decoration:underline;&quot;>Bekijk alle prijsdetails &amp; FAQ →</a>">All projects include 3 rounds of revisions and 30 days of post-launch support. Custom packages available for ongoing collaborations.<br><a href="pricing.html" style="color:var(--ink);font-weight:600;text-decoration:underline;">See full pricing details &amp; FAQ →</a></p>
         </div>
     </div>
@@ -1045,8 +1050,33 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
     const menuScheduleCallBtn = document.getElementById('menuScheduleCall');
     const closeCalendarBtn = document.getElementById('closeCalendar');
 
-    function openPricing(e){ if(e) e.preventDefault(); pricingModal.classList.add('active'); document.body.style.overflow = 'hidden'; }
-    function closePricing(){ pricingModal.classList.remove('active'); document.body.style.overflow = 'auto'; }
+    let pricingReturnFocus = null;
+    const pricingContent = pricingModal.querySelector('.pricing-content');
+    function openPricing(e){
+        if(e) e.preventDefault();
+        pricingReturnFocus = e?.currentTarget || document.activeElement;
+        pricingContent.scrollTop = 0;
+        pricingModal.setAttribute('aria-hidden','false');
+        closePricingBtn.setAttribute('aria-label',curLang() === 'nl' ? 'Prijzen sluiten' : 'Close pricing');
+        pricingModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        closePricingBtn.focus({preventScroll:true});
+    }
+    function closePricing(restoreFocus=true){
+        pricingModal.classList.remove('active');
+        pricingModal.setAttribute('aria-hidden','true');
+        document.body.style.overflow = 'auto';
+        if(restoreFocus !== false && pricingReturnFocus instanceof HTMLElement) pricingReturnFocus.focus({preventScroll:true});
+    }
+    pricingModal.addEventListener('keydown', function(e){
+        if(e.key === 'Escape'){e.preventDefault();closePricing();return;}
+        if(e.key !== 'Tab') return;
+        const buttons = [...pricingContent.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')];
+        if(!buttons.length)return;
+        const first=buttons[0],last=buttons[buttons.length-1];
+        if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+    });
 
     viewPricingBtn.addEventListener('click', openPricing);
     ctaPricingBtn.addEventListener('click', openPricing);
@@ -1348,3 +1378,4 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
 <script src="km-home-experience.js"></script>
 </body>
 </html>
+

@@ -1,0 +1,101 @@
+/* KM.dev / pricing studio: the brush-mark's ink, lime cursor and drawn gestures. */
+.km-price-dialog{padding:18px;background:rgba(13,13,13,.67);backdrop-filter:blur(8px);transition:opacity .28s ease,visibility .28s}
+.km-price-dialog .pricing-content{--price-ink:#0d0d0d;--price-lime:#c6ff4a;--price-paper:#fff;max-width:660px;max-height:min(92vh,830px);max-height:min(92dvh,830px);border:2px solid var(--price-ink);border-radius:26px 26px 20px 20px;background:var(--price-paper);padding:0 0 2px;box-shadow:8px 8px 0 var(--price-lime),0 26px 90px #0005;transform:translateY(25px) rotate(-1.3deg) scale(.96);transition:transform .47s cubic-bezier(.18,.83,.3,1.05);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#adad9f transparent;isolation:isolate;text-align:left;}
+.km-price-dialog.active .pricing-content{transform:translateY(0) rotate(0) scale(1)}
+.km-price-dialog .pricing-close{position:sticky;float:right;top:13px;right:auto;margin:13px 15px -55px 0;width:40px;height:40px;border:2px solid var(--price-ink);border-radius:13px 15px 12px 15px;background:#fff;color:#0d0d0d;z-index:6;box-shadow:2px 3px 0 var(--price-ink);transition:transform .2s,background .2s,box-shadow .2s}
+.km-price-dialog .pricing-close i{position:absolute;height:2.5px;width:17px;border-radius:20px;background:currentColor;transform:rotate(45deg)}
+.km-price-dialog .pricing-close i+i{transform:rotate(-45deg)}
+.km-price-dialog .pricing-close:hover{transform:rotate(-8deg) translateY(-2px);background:var(--price-lime);color:#0d0d0d;box-shadow:3px 5px 0 var(--price-ink)}
+.km-price-dialog .pricing-header{clear:none;text-align:left;padding:30px 64px 21px 28px;background:#fff;display:flex;align-items:center;gap:15px;position:relative}
+.km-price-dialog .km-price-mark{width:120px;height:120px;object-fit:contain;flex:0 0 120px;mix-blend-mode:multiply;transform:rotate(-7deg);align-self:flex-start;margin-top:8px}
+.km-price-heading{min-width:0;flex:1}
+.km-price-dialog .pricing-eyebrow{display:block;background:transparent;padding:0;border:0;border-radius:0;font:700 10px/1.1 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.11em;margin:0 0 10px;color:#56564f}
+.km-price-dialog .pricing-header h3{display:block;font:800 clamp(30px,5vw,47px)/.99 'Space Grotesk','Inter',sans-serif;letter-spacing:-.065em;margin:0 0 12px;color:#0d0d0d}
+.km-price-dialog .pricing-header h3>span{display:block}
+.km-price-dialog .km-price-ink{position:relative;width:fit-content;isolation:isolate;white-space:normal}
+.km-price-dialog .km-price-ink:after{content:'';position:absolute;left:-.02em;right:-.04em;bottom:-.035em;height:.21em;z-index:-1;background:var(--price-lime);border-radius:67% 30% 52% 31%;transform:rotate(-2deg) scaleX(1);transform-origin:left}
+.km-price-dialog .pricing-subtitle{font:500 13px/1.45 'Inter',sans-serif;color:#55554d;margin:0;max-width:370px}
+.km-price-dialog .pricing-list{display:grid;gap:10px;padding:0 26px;grid-template-columns:1fr}
+.km-price-dialog .pricing-item{display:grid;grid-template-columns:58px minmax(0,1fr) max-content;gap:15px;align-items:center;min-height:105px;border:2px solid #0d0d0d;border-radius:19px 16px 19px 14px;padding:14px 16px;background:white;position:relative;overflow:hidden;color:#0d0d0d;transition:box-shadow .25s,transform .25s}
+.km-price-dialog .pricing-item:hover{transform:translateY(-2px);box-shadow:3px 4px 0 var(--price-ink);border-color:#0d0d0d}
+.km-price-dialog .pricing-label{display:flex;flex-direction:column;gap:5px;min-width:0;align-items:flex-start}
+.km-price-dialog .pricing-type{background:none;color:inherit;padding:0;border-radius:0;font:800 21px/1.02 'Space Grotesk',sans-serif;text-transform:none;letter-spacing:-.055em;overflow-wrap:anywhere}
+.km-price-dialog .pricing-details{color:#55554d;font:500 12px/1.35 'Inter',sans-serif}
+.km-price-dialog .pricing-item-right{min-width:0;display:grid;justify-items:end;gap:4px;text-align:right}
+.km-price-dialog .pricing-price{font:800 clamp(24px,4.35vw,35px)/1 'Space Grotesk',sans-serif;letter-spacing:-.065em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.km-price-dialog .km-price-range{font-size:clamp(20px,3.8vw,29px)}
+.km-price-dialog .pricing-duration{font:500 10px/1.1 'Space Mono',monospace;color:#57574f;margin:0}
+.km-price-dialog .km-price-brand{background:#0d0d0d;color:white;border-radius:14px 22px 14px 23px}
+.km-price-dialog .km-price-brand .pricing-type{color:var(--price-lime)}
+.km-price-dialog .km-price-brand .pricing-details{color:#e5e5dd}
+.km-price-dialog .km-price-brand .pricing-duration{color:#c3c3b9}
+.km-price-dialog .km-price-brand .pricing-price{color:#fff}
+.km-price-dialog .km-price-code{background:#c6ff4a;border-radius:15px 20px 13px 21px}
+.km-price-dialog .km-price-code .pricing-details,.km-price-dialog .km-price-code .pricing-duration{color:#34401e}
+.km-price-art{width:54px;height:54px;position:relative;flex-shrink:0;display:block;margin:auto;transform-origin:center}
+.km-price-browser{transform:rotate(-8deg)}
+.km-price-browser:before{content:'';position:absolute;inset:7px 1px 5px 0;border:2px solid #0d0d0d;background:#c6ff4a;border-radius:7px;transform:translate(3px,3px)}
+.km-price-browser:after{content:'';position:absolute;inset:7px 1px 5px 0;border:2px solid #0d0d0d;border-radius:7px;background:white}
+.km-price-browser i{position:absolute;z-index:1;display:block;background:#0d0d0d;border-radius:8px;height:2px;left:8px;right:9px;top:18px}
+.km-price-browser i:nth-child(2){height:9px;top:24px;right:25px;background:#c6ff4a;border:1.5px solid #0d0d0d;border-radius:3px}
+.km-price-browser i:nth-child(3){top:27px;left:32px;right:8px;box-shadow:0 5px 0 #0d0d0d}
+.km-price-orbit{transform:rotate(-12deg)}
+.km-price-orbit:before,.km-price-orbit:after{content:'';position:absolute;inset:7px;border:2px solid #c6ff4a;border-radius:50%;transform:scaleX(.55) rotate(42deg)}
+.km-price-orbit:after{transform:scaleX(.55) rotate(-42deg)}
+.km-price-orbit i{position:absolute;z-index:1;background:#c6ff4a;border-radius:4px;width:16px;height:16px;left:19px;top:19px;transform:rotate(45deg);box-shadow:0 0 0 3px #0d0d0d}
+.km-price-orbit i:nth-child(2){width:4px;height:11px;top:1px;left:43px;transform:rotate(35deg);box-shadow:none}
+.km-price-orbit i:nth-child(3){width:11px;height:4px;top:13px;left:46px;transform:rotate(-22deg);box-shadow:none}
+.km-price-terminal{transform:rotate(5deg)}
+.km-price-terminal:before{content:'';position:absolute;inset:4px 1px;border:2px dashed #27330e;border-radius:12px;transform:rotate(-10deg)}
+.km-price-terminal i{position:absolute;width:15px;height:15px;border-top:3px solid #0d0d0d;border-left:3px solid #0d0d0d;left:8px;top:19px;transform:rotate(-45deg);border-radius:2px}
+.km-price-terminal i:nth-child(2){left:auto;right:8px;transform:rotate(135deg)}
+.km-price-terminal i:nth-child(3){border:0;background:#0d0d0d;width:3px;height:29px;left:26px;top:12px;transform:rotate(18deg);border-radius:4px}
+.km-price-dialog .pricing-footer{margin:18px 26px 0;padding:16px 0 22px;border-top:2px solid #0d0d0d;text-align:left}
+.km-price-dialog .pricing-cta{width:100%;display:flex;justify-content:space-between;align-items:center;padding:11px 16px 11px 20px;background:#0d0d0d;color:#fff;border:2px solid #0d0d0d;border-radius:13px 19px 15px 17px;font:700 16px/1.15 'Space Grotesk',sans-serif;box-shadow:3px 4px 0 #c6ff4a;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.km-price-dialog .pricing-cta:hover{background:#c6ff4a;color:#0d0d0d;box-shadow:4px 5px 0 #0d0d0d;transform:translateY(-2px)}
+.km-price-arrow{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#c6ff4a;flex-shrink:0;transform-origin:25% 35%;border:1.5px solid #0d0d0d}
+.km-price-arrow:before,.km-price-arrow:after{content:'';position:absolute;background:#0d0d0d;border-radius:4px}
+.km-price-arrow:before{width:16px;height:2.5px;transform:rotate(-30deg)}
+.km-price-arrow:after{width:10px;height:10px;background:transparent;border-top:2.5px solid #0d0d0d;border-right:2.5px solid #0d0d0d;transform:translate(3px,-2px) rotate(14deg)}
+.km-price-dialog .pricing-note{max-width:none;color:#55554d;font:500 11px/1.55 'Inter',sans-serif;margin:13px 0 0;text-align:left}
+.km-price-dialog .pricing-note a{display:inline-block;margin-top:6px;color:#0d0d0d!important;text-decoration-thickness:2px!important;text-underline-offset:3px}
+.km-price-dialog :focus-visible{outline:3px solid #527400;outline-offset:4px}
+.km-price-dialog.active .km-price-mark{animation:km-price-stamp .58s cubic-bezier(.15,.83,.3,1.2) both}
+.km-price-dialog.active .km-price-ink:after{animation:km-price-draw .55s .2s cubic-bezier(.2,.8,.2,1) both}
+.km-price-dialog.active .km-price-web{animation:km-price-slide .47s .1s cubic-bezier(.2,.8,.2,1) both}
+.km-price-dialog.active .km-price-brand{animation:km-price-pop .49s .17s cubic-bezier(.2,.8,.2,1.15) both}
+.km-price-dialog.active .km-price-code{animation:km-price-fold .53s .23s cubic-bezier(.2,.8,.2,1) both}
+.km-price-dialog.active .km-price-orbit{animation:km-price-spin .78s .39s cubic-bezier(.2,.8,.2,1) both}
+.km-price-dialog.active .km-price-arrow{animation:km-price-click .5s .55s cubic-bezier(.2,.8,.2,1.1) both}
+@keyframes km-price-stamp{0%{opacity:0;transform:translate(-12px,-12px) rotate(-24deg) scale(.65)}65%{opacity:1;transform:rotate(-4deg) scale(1.05)}100%{transform:rotate(-7deg) scale(1)}}
+@keyframes km-price-draw{from{transform:rotate(-2deg) scaleX(0)}to{transform:rotate(-2deg) scaleX(1)}}
+@keyframes km-price-slide{from{opacity:0;transform:translateX(-22px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+@keyframes km-price-pop{from{opacity:0;transform:scale(.91) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes km-price-fold{from{opacity:0;transform:translateY(14px) rotate(-2deg);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes km-price-spin{from{transform:rotate(-110deg) scale(.6)}to{transform:rotate(-12deg) scale(1)}}
+@keyframes km-price-click{0%{transform:translate(9px,7px) rotate(18deg)}55%{transform:scale(.77)}100%{transform:none}}
+@media(max-width:600px){
+ .km-price-dialog{padding:10px 12px 15px 9px}
+ .km-price-dialog .pricing-content{max-height:calc(100vh - 26px);max-height:calc(100dvh - 26px);border-radius:20px;box-shadow:5px 5px 0 #c6ff4a,0 20px 50px #0005}
+ .km-price-dialog .pricing-close{top:9px;margin:9px 10px -44px 0;width:35px;height:35px}
+ .km-price-dialog .pricing-header{padding:23px 42px 17px 14px;gap:7px}
+ .km-price-dialog .km-price-mark{width:77px;height:77px;flex-basis:77px;margin-top:1px}
+ .km-price-dialog .pricing-header h3{font-size:clamp(25px,7.3vw,34px);line-height:1.03;margin-bottom:8px}
+ .km-price-dialog .pricing-eyebrow{font-size:9px;margin-bottom:6px;letter-spacing:.06em}
+ .km-price-dialog .pricing-subtitle{font-size:11px;line-height:1.35}
+ .km-price-dialog .pricing-list{padding:0 13px;gap:8px}
+ .km-price-dialog .pricing-item{grid-template-columns:37px minmax(0,1fr);gap:3px 9px;padding:10px 12px;min-height:100px;border-radius:13px 18px 15px 14px}
+ .km-price-dialog .km-price-art{width:54px;height:54px;grid-row:1/3;scale:.67;transform-origin:center;justify-self:center}
+ .km-price-dialog .pricing-label{gap:3px;grid-column:2}
+ .km-price-dialog .pricing-type{font-size:19px}
+ .km-price-dialog .pricing-details{font-size:10.7px;line-height:1.3}
+ .km-price-dialog .pricing-item-right{grid-column:2;display:flex;align-items:baseline;gap:7px;text-align:left;justify-content:flex-start;flex-wrap:wrap}
+ .km-price-dialog .pricing-price{font-size:26px;letter-spacing:-.055em}
+ .km-price-dialog .km-price-range{font-size:clamp(21px,6.3vw,27px)}
+ .km-price-dialog .pricing-duration{font-size:9px}
+ .km-price-dialog .pricing-footer{margin:12px 13px 0;padding:12px 0 16px}
+ .km-price-dialog .pricing-cta{padding:9px 11px 9px 14px;font-size:15px}
+ .km-price-dialog .pricing-note{font-size:10px;margin-top:11px}
+}
+@media(max-width:345px){.km-price-dialog .km-price-mark{width:62px;height:62px;flex-basis:62px}.km-price-dialog .pricing-header{padding-left:10px;gap:5px}.km-price-dialog .pricing-list{padding:0 9px}.km-price-dialog .pricing-item{padding-inline:9px}.km-price-dialog .pricing-footer{margin-inline:9px}}
+@media(prefers-reduced-motion:reduce){.km-price-dialog,.km-price-dialog *,.km-price-dialog *:before,.km-price-dialog *:after{animation:none!important;transition:none!important}.km-price-dialog .pricing-content{transform:none!important}.km-price-dialog .pricing-item:hover,.km-price-dialog .pricing-cta:hover{transform:none}}
