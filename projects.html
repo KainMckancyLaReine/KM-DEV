@@ -453,10 +453,6 @@
     .cover-fashion{background:linear-gradient(125deg,#191714,#5b4a38);}
     .cover-fashion small{color:#d6c3a6;}
 
-    .dashboard-thumb{background:#12151d;}
-    .dashboard-thumb img{object-fit:contain;object-position:center center;background:#12151d;opacity:1;}
-    .dashboard-thumb .project-badge{top:auto;bottom:9px;left:auto;right:9px;background:rgba(13,13,13,.85);font-size:10px;}
-    .project-card:hover .dashboard-thumb img{transform:none;}
 </style>
 <link rel="stylesheet" href="km-motion.css">
 </head>
@@ -872,10 +868,10 @@
   </div>
   <div class="projects-grid folder-modal-grid">
 <a href="mailto:km.devsupport@gmail.com?subject=Kuipers%20Lead%20Intelligence%20demo" class="project-card" data-category="saas">
-  <div class="project-thumb dashboard-thumb">
+  <div class="project-thumb" data-fallback-letter="KL">
     <div class="browser-bar"><span class="b-dot red"></span><span class="b-dot yellow"></span><span class="b-dot green"></span><span class="browser-url">Kuipers Lead Intelligence</span></div>
     
-    <img src="assets/portfolio/kuipers-dashboard-preview.jpg" alt="Kuipers Lead Intelligence — dashboard preview with fictional example data" loading="lazy" decoding="async">
+    <img src="assets/portfolio/kuipers-dashboard-preview.jpg" alt="Kuipers Lead Intelligence — dashboard preview with fictional example data" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('thumb-broken');this.remove();">
     <div class="project-badge" data-en="Dashboard preview" data-nl="Dashboardpreview">Dashboard preview</div>
   </div>
   <div class="project-body">
@@ -885,10 +881,10 @@
   </div>
 </a>
 <a href="mailto:km.devsupport@gmail.com?subject=WorkFlowDesk%20demo" class="project-card" data-category="saas">
-  <div class="project-thumb dashboard-thumb">
+  <div class="project-thumb" data-fallback-letter="W">
     <div class="browser-bar"><span class="b-dot red"></span><span class="b-dot yellow"></span><span class="b-dot green"></span><span class="browser-url">WorkFlowDesk</span></div>
     
-    <img src="assets/portfolio/workflowdesk-dashboard.jpg" alt="WorkFlowDesk software dashboard with demo data" loading="lazy" decoding="async">
+    <img src="assets/portfolio/workflowdesk-dashboard.jpg" alt="WorkFlowDesk software dashboard with demo data" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('thumb-broken');this.remove();">
     <div class="project-badge" data-en="Product demo" data-nl="Productdemo">Product demo</div>
   </div>
   <div class="project-body">
