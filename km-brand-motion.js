@@ -54,14 +54,6 @@
         .from('.brand-caption',{y:14,opacity:0,rotation:-12,duration:.5},.8)
         .from('.hero-desc, .hero-buttons, .hero-meta',{y:16,opacity:0,duration:.45,stagger:.09},.52);
       if(trigger){
-        document.querySelectorAll('.section-head .two-tone .strong').forEach(el => {
-          gsap.fromTo(el,{'--km-ink':0},{'--km-ink':1,duration:.65,ease:'power2.inOut',scrollTrigger:{trigger:el,start:'top 89%',once:true}});
-        });
-        document.querySelectorAll('.cap-item, .process-item').forEach((el,i) => {
-          gsap.from(el,{y:18,rotation:i%2?1.8:-1.8,duration:.56,ease:'back.out(1.5)',scrollTrigger:{trigger:el,start:'top 93%',once:true}});
-        });
-        const words = document.querySelectorAll('.reveal-text .word');
-        if(words.length) gsap.from(words,{y:14,stagger:.023,duration:.5,ease:'power2.out',scrollTrigger:{trigger:'.reveal-block',start:'top 87%',once:true}});
         if(hover && innerWidth>860) gsap.to('.brand-art',{y:-35,rotation:3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
       }
       const art = document.querySelector('.hero-visual');
@@ -75,7 +67,7 @@
       }
     }
     // A one-shot lime ink wipe on project imagery. Layout and screenshot ratios never change.
-    if(trigger){
+    if(trigger && !home){
       document.querySelectorAll('.home-project-thumb, .project-thumb').forEach(thumb => {
         const swipe=document.createElement('span');swipe.className='km-motion-swipe';swipe.setAttribute('aria-hidden','true');thumb.appendChild(swipe);
         gsap.timeline({scrollTrigger:{trigger:thumb,start:'top 92%',once:true}})
@@ -83,11 +75,6 @@
           .to(swipe,{xPercent:208,duration:.52,ease:'power3.out'});
       });
     }
-    if(hover) document.querySelectorAll('.km-creative-home .cap-item .cap-icon').forEach(icon=>{
-      const card=icon.closest('.cap-item');
-      card.addEventListener('pointerenter',()=>gsap.to(icon,{rotation:12,scale:1.12,duration:.4,ease:'back.out(2)'}));
-      card.addEventListener('pointerleave',()=>gsap.to(icon,{rotation:-8,scale:1,duration:.45,ease:'elastic.out(1,.5)'}));
-    });
     if(trigger) { trigger.refresh(); window.addEventListener('load',()=>trigger.refresh(),{once:true}); }
   }
   if(root.classList.contains('km-brand-loading')) window.addEventListener('km:brand-ready',creativeMotion,{once:true});
