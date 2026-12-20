@@ -560,8 +560,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
 </style>
 <link rel="stylesheet" href="km-motion.css">
 <link rel="stylesheet" href="km-slides.css">
+<link rel="stylesheet" href="km-creative.css?v=1">
 </head>
-<body>
+<body class="km-home">
 
 <!-- Intro Preloader (first visit only) -->
 <div class="intro-overlay" id="introOverlay">
@@ -754,9 +755,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
       </div>
       <div class="hero-visual reveal visible">
         <div class="hero-visual-bg" aria-hidden="true"></div>
-        <div class="stack-card c3"><img src="foto's/vdn.png" alt="Veiligheidsdienst Nederland website" decoding="async" loading="eager"></div>
-        <div class="stack-card c2"><img src="assets/portfolio/workflowdesk-dashboard.jpg" alt="WorkFlowDesk dashboard with demo data" decoding="async" loading="eager"></div>
-        <div class="stack-card c1"><div class="stack-bar"><span></span><span></span><span></span><span class="stack-url">Kuipers Lead Intelligence</span></div><img src="assets/portfolio/kuipers-dashboard-preview.jpg" alt="Kuipers Lead Intelligence dashboard preview with fictional data" decoding="async" fetchpriority="high"></div>
+        <div class="hero-brand-panel" role="img" aria-label="KM.DEV — handwritten black lettering with lime cursor"></div>
         <a class="visual-link" href="projects.html"><span data-en="Explore the portfolio" data-nl="Bekijk het portfolio">Explore the portfolio</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -1349,7 +1348,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #759b25;outline-offset:4p
         .from('.hero-desc', { y: 20, opacity: 0, duration: .6 }, '-=.5')
         .from('.hero-buttons > *', { y: 20, opacity: 0, duration: .6, stagger: .1 }, '-=.4')
         .from('.hero-meta > *', { y: 16, opacity: 0, duration: .5, stagger: .08 }, '-=.35')
-        .from('.hero-visual .stack-card', { y: 40, opacity: 0, scale: .92, duration: .9, stagger: .12 }, '-=.6');
+        .from('.hero-visual .hero-brand-panel', { y: 40, opacity: 0, scale: .92, duration: .9, stagger: .12 }, '-=.6');
 
     // All ScrollTrigger-based reveals are set up only after every image has
     // finished loading (window 'load'), then refreshed once more. This avoids
