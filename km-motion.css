@@ -1955,3 +1955,26 @@ html,body{max-width:100%;}
 @media(max-width:900px){
     input,textarea,select{font-size:16px !important;}
 }
+
+/* KM.dev — playful brush identity, introduced Dec 2026.
+   The existing paper/ink/lime system remains the base. */
+.hero .hero-text h1{font-weight:700;letter-spacing:-.065em;line-height:1.04;}
+.hero .hero-text h1 .muted{color:var(--ink);}
+.km-brush-word{display:inline-block;position:relative;isolation:isolate;white-space:nowrap;transform:rotate(-2deg);padding:0 .06em .02em;}
+.km-brush-word::after{content:"";position:absolute;z-index:-1;left:-.055em;right:-.065em;bottom:.045em;height:.29em;background:var(--accent);border-radius:68% 28% 53% 34% / 34% 64% 38% 70%;transform:rotate(-1.5deg);}
+.hero .hero-visual-bg{background:radial-gradient(ellipse at 68% 30%,rgba(198,255,74,.45),transparent 56%),repeating-linear-gradient(90deg,transparent 0 39px,rgba(13,13,13,.045) 39px 40px),repeating-linear-gradient(0deg,transparent 0 39px,rgba(13,13,13,.045) 39px 40px),#edebe3;border-radius:32px 38px 27px 35px;}
+.hero .km-creative-stamp{position:absolute;left:1.8%;top:0;z-index:5;width:clamp(91px,12vw,151px);aspect-ratio:1;border:1.5px solid var(--ink);border-radius:18px;background:#fff;box-shadow:4px 5px 0 var(--ink);transform:rotate(-9deg);object-fit:contain;pointer-events:none;}
+.hero .visual-link{background:var(--accent);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);transition:transform .2s ease,box-shadow .2s ease;}
+.hero .visual-link span:last-child{color:var(--ink);}
+.hero .visual-link:hover{transform:rotate(0) translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);}
+.hero .hero-buttons .btn-primary{box-shadow:3px 3px 0 var(--accent);transition:transform .2s ease,box-shadow .2s ease;}
+.hero .hero-buttons .btn-primary:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--accent);}
+.home-section-head .two-tone .strong,.projects-intro h1 .muted,.contact-intro h1 .muted{
+    background-image:linear-gradient(transparent 77%,var(--accent) 77%,var(--accent) 91%,transparent 91%);box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.projects-intro h1 .muted,.contact-intro h1 .muted{color:var(--ink);}
+.home-project-thumb .project-badge{background:var(--accent);color:var(--ink);border:1px solid var(--ink);box-shadow:2px 2px 0 var(--ink);}
+.hero .hero-meta>div{border-left:2px solid var(--accent);padding-left:12px;}
+@media(max-width:860px){.hero .km-creative-stamp{width:clamp(83px,15vw,128px);left:2%;top:0;}}
+@media(max-width:600px){.hero .km-creative-stamp{width:clamp(68px,21vw,100px);border-radius:12px;box-shadow:3px 3px 0 var(--ink);}.hero .hero-meta>div{padding-left:6px;}.hero .hero-text h1{letter-spacing:-.055em;}.hero .visual-link{bottom:3%;}}
+@media(prefers-reduced-motion:reduce){.hero .visual-link,.hero .hero-buttons .btn-primary{transition:none;}}
